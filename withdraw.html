@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw - CryptoPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #1a1a1a; color: #e0e0e0; padding-bottom: 80px; line-height: 1.6; }
+        .header { position: fixed; top: 0; left: 0; right: 0; padding: 15px 20px; display: flex; align-items: center; background-color: #1e1e1e; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .back-button { font-size: 24px; cursor: pointer; color: #87ceeb; margin-right: 15px; }
+        .page-title { font-size: 20px; font-weight: bold; color: #e0e0e0; flex-grow: 1; }
+        .language-selector { padding: 8px 12px; border-radius: 5px; border: 1px solid #555; background-color: #333; color: #e0e0e0; cursor: pointer; outline: none; }
+        .main-content { padding: 80px 20px 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .section { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); border: 1px solid #3a3a3a; }
+        .balance-display { text-align: center; padding: 20px; background: linear-gradient(90deg, hsl(221, 44%, 44%), hsl(221, 44%, 54%)); border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        .balance-title { font-size: 14px; color: #ccc; margin-bottom: 5px; }
+        .balance-amount { font-size: 24px; font-weight: bold; color: #fff; }
+        .section-title { color: #87ceeb; font-size: 16px; margin-bottom: 10px; font-weight: 600; }
+        .payment-methods { display: flex; gap: 10px; margin-bottom: 20px; }
+        .payment-method { flex: 1; padding: 12px; border-radius: 8px; background-color: #333; text-align: center; cursor: pointer; border: 1px solid #555; transition: all 0.3s; font-weight: 600; }
+        .payment-method.selected { border-color: #87ceeb; background-color: #2c3e50; color: #87ceeb; }
+        .input-group { position: relative; margin-bottom: 15px; }
+        .input-field { width: 100%; padding: 15px; border-radius: 8px; border: 1px solid #555; background-color: #2a2a2a; color: #e0e0e0; font-size: 16px; transition: border-color 0.3s; }
+        .input-field:focus { outline: none; border-color: #87ceeb; }
+        .max-button { position: absolute; right: 1px; top: 1px; bottom: 1px; padding: 0 15px; border: none; background-color: #3a3a3a; color: #87ceeb; font-weight: bold; cursor: pointer; border-radius: 0 8px 8px 0; transition: background-color 0.3s; }
+        .max-button:hover { background-color: #4a4a4a; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+        .info-row .label { color: #aaa; }
+        .info-row .value { color: #e0e0e0; font-weight: 600; }
+        .info-row .value.highlight { color: #2ecc71; }
+        .confirm-button { width: 100%; padding: 12px; background: linear-gradient(45deg, #87ceeb, #6cb4d8); color: #1e1e1e; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; margin-top: 20px; }
+        .confirm-button:hover { background: linear-gradient(45deg, #6cb4d8, #87ceeb); box-shadow: 0 4px 10px rgba(108, 180, 216, 0.3); }
+        .disclaimer { margin-top: 20px; color: #aaa; font-size: 13px; text-align: center; line-height: 1.5; }
+        .bottom-menu { position: fixed; bottom: 0; left: 0; right: 0; background-color: #1e1e1e; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 25%; }
+        .menu-icon { width: 30px; height: 30px; border-radius: 50%; background-color: #333; margin-bottom: 5px; display: flex; justify-content: center; align-items: center; color: #87ceeb; font-size: 16px; }
+        .menu-label { font-size: 12px; color: #e0e0e0; }
+        .notification { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(145deg, #2a2a2a, #242424); color: white; padding: 20px 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); z-index: 2000; text-align: center; display: none; min-width: 250px; border: 1px solid #3a3a3a; }
+        .notification.success { background: linear-gradient(145deg, #2a2a2a, #1e3c29); border-color: #2ecc71; }
+        .notification.error { background: linear-gradient(145deg, #2a2a2a, #3c1e1e); border-color: #e74c3c; }
+        .notification-icon { font-size: 40px; margin-bottom: 15px; }
+        .notification.success .notification-icon { color: #2ecc71; }
+        .notification.error .notification-icon { color: #e74c3c; }
+        .notification-message { font-size: 18px; margin-bottom: 15px; }
+        .notification-close { padding: 8px 20px; background-color: #87ceeb; color: #1e1e1e; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .back-to-top { position: fixed; bottom: 80px; right: 20px; width: 50px; height: 50px; background-color: #87ceeb; color: #1e1e1e; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; opacity: 0; transition: all 0.3s; z-index: 99; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .back-to-top:hover { background-color: #6cb4d8; }
+        .back-to-top.visible { opacity: 1; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="back-button" id="back-button"><i class="fas fa-arrow-left"></i></div>
+        <div class="page-title" id="page-title"></div>
+        <select class="language-selector" id="language-selector">
+            <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="ru">Русский</option> <option value="hi">हिन्दी</option> <option value="zh">中文</option>
+        </select>
+    </header>
+
+    <div class="main-content">
+        <div class="section">
+            <div class="balance-display">
+                <div class="balance-title" id="withdrawal-amount-label"></div>
+                <div class="balance-amount" id="withdrawable-balance"></div>
+            </div>
+            
+            <div class="section-title" id="payment-method-label"></div>
+            <div class="payment-methods">
+                <div class="payment-method selected" id="bep20-method">BEP20</div>
+                <div class="payment-method" id="trc20-method">TRC20</div>
+            </div>
+            
+            <div class="input-group">
+                <input type="number" class="input-field" id="amount-input" placeholder="Enter amount">
+                <button class="max-button" id="max-button"></button>
+            </div>
+            <div class="input-group">
+                <input type="text" class="input-field" id="address-input" placeholder="Withdrawal address">
+            </div>
+            <div class="input-group">
+                <input type="password" class="input-field" id="password-input" placeholder="Password">
+            </div>
+            
+            <div class="info-row">
+                <div class="label" id="handling-fee-label"></div>
+                <div class="value" id="handling-fee-value">0.00 USDT</div>
+            </div>
+            
+            <div class="info-row">
+                <div class="label" id="you-will-receive-label"></div>
+                <div class="value highlight" id="receipt-amount">0.00 USDT</div>
+            </div>
+            
+            <button class="confirm-button" id="confirm-button"></button>
+            <p class="disclaimer" id="withdrawal-disclaimer"></p>
+        </div>
+    </div>
+
+    <nav class="bottom-menu">
+        <div class="menu-item" onclick="window.location.href='dashboard.html'"><div class="menu-icon"><i class="fas fa-home"></i></div><div class="menu-label" id="home-label"></div></div>
+        <div class="menu-item" onclick="window.location.href='plans.html'"><div class="menu-icon"><i class="fas fa-chart-line"></i></div><div class="menu-label" id="plans-label"></div></div>
+        <div class="menu-item" onclick="window.location.href='invite.html'"><div class="menu-icon"><i class="fas fa-users"></i></div><div class="menu-label" id="team-label"></div></div>
+        <div class="menu-item" onclick="window.location.href='me.html'"><div class="menu-icon"><i class="fas fa-user"></i></div><div class="menu-label" id="me-label"></div></div>
+    </nav>
+
+    <div class="notification" id="notification"><div class="notification-icon" id="notification-icon"></div><div class="notification-message" id="notification-message"></div><button class="notification-close" id="notification-close">OK</button></div>
+    <div class="back-to-top" id="back-to-top">↑</div>
+
+    <script>
+        const translations = {
+            en: { pageTitle: "Withdraw", withdrawalAmountLabel: "Available for Withdrawal", paymentMethodLabel: "Payment Method", enterAmountPlaceholder: "Withdrawal Amount (Min: 10 USDT)", addressPlaceholder: "Withdrawal Address", passwordPlaceholder: "Password", handlingFeeLabel: "Handling Fee (5%)", youWillReceiveLabel: "You will receive", confirmButton: "Confirm Withdrawal", maxButton: "MAX", disclaimer: "Please ensure the withdrawal address matches the selected network. Withdrawals may take up to 24 hours to process.", homeLabel: "Home", plansLabel: "Plans", teamLabel: "Team", meLabel: "Me", alertEnterAmount: "Please enter a valid amount.", alertMinAmount: "Minimum withdrawal is 10 USDT.", alertAddress: "Please enter a withdrawal address.", alertPassword: "Please enter your password.", alertSessionExpired: "Session expired. Please log in again.", alertIncorrectPassword: "Incorrect password.", alertInsufficientFunds: "Insufficient funds to cover the withdrawal amount.", alertCooldown: (time) => `You can make another withdrawal in ${time}.`, alertSuccess: (amount, method, address) => `Withdrawal request for ${amount} USDT via ${method} to address ${address} has been submitted.` },
+            es: { pageTitle: "Retirar", withdrawalAmountLabel: "Disponible para Retirar", paymentMethodLabel: "Método de Pago", enterAmountPlaceholder: "Monto a Retirar (Mín: 10 USDT)", addressPlaceholder: "Dirección de Retiro", passwordPlaceholder: "Contraseña", handlingFeeLabel: "Tarifa de Manejo (5%)", youWillReceiveLabel: "Usted recibirá", confirmButton: "Confirmar Retiro", maxButton: "MÁX", disclaimer: "Asegúrese de que la dirección de retiro coincida con la red seleccionada. Los retiros pueden tardar hasta 24 horas en procesarse.", homeLabel: "Inicio", plansLabel: "Planes", teamLabel: "Equipo", meLabel: "Yo", alertEnterAmount: "Por favor, ingrese un monto válido.", alertMinAmount: "El retiro mínimo es de 10 USDT.", alertAddress: "Por favor, ingrese una dirección de retiro.", alertPassword: "Por favor, ingrese su contraseña.", alertSessionExpired: "Sesión expirada. Por favor, inicie sesión de nuevo.", alertIncorrectPassword: "Contraseña incorrecta.", alertInsufficientFunds: "Fondos insuficientes para cubrir el monto del retiro.", alertCooldown: (time) => `Puede realizar otro retiro en ${time}.`, alertSuccess: (amount, method, address) => `Se ha enviado la solicitud de retiro de ${amount} USDT a través de ${method} a la dirección ${address}.` },
+            fr: { pageTitle: "Retrait", withdrawalAmountLabel: "Disponible pour le retrait", paymentMethodLabel: "Méthode de paiement", enterAmountPlaceholder: "Montant du retrait (Min: 10 USDT)", addressPlaceholder: "Adresse de retrait", passwordPlaceholder: "Mot de passe", handlingFeeLabel: "Frais de traitement (5%)", youWillReceiveLabel: "Vous recevrez", confirmButton: "Confirmer le retrait", maxButton: "MAX", disclaimer: "Veuillez vous assurer que l'adresse de retrait correspond au réseau sélectionné. Les retraits peuvent prendre jusqu'à 24 heures.", homeLabel: "Accueil", plansLabel: "Plans", teamLabel: "Équipe", meLabel: "Moi", alertEnterAmount: "Veuillez entrer un montant valide.", alertMinAmount: "Le retrait minimum est de 10 USDT.", alertAddress: "Veuillez entrer une adresse de retrait.", alertPassword: "Veuillez entrer votre mot de passe.", alertSessionExpired: "Session expirée. Veuillez vous reconnecter.", alertIncorrectPassword: "Mot de passe incorrect.", alertInsufficientFunds: "Fonds insuffisants pour couvrir le montant du retrait.", alertCooldown: (time) => `Vous pouvez effectuer un autre retrait dans ${time}.`, alertSuccess: (amount, method, address) => `La demande de retrait de ${amount} USDT via ${method} à l'adresse ${address} a été soumise.` },
+            de: { pageTitle: "Auszahlen", withdrawalAmountLabel: "Verfügbar zur Auszahlung", paymentMethodLabel: "Zahlungsmethode", enterAmountPlaceholder: "Auszahlungsbetrag (Min: 10 USDT)", addressPlaceholder: "Auszahlungsadresse", passwordPlaceholder: "Passwort", handlingFeeLabel: "Bearbeitungsgebühr (5%)", youWillReceiveLabel: "Sie erhalten", confirmButton: "Auszahlung bestätigen", maxButton: "MAX", disclaimer: "Stellen Sie sicher, dass die Auszahlungsadresse dem ausgewählten Netzwerk entspricht. Auszahlungen können bis zu 24 Stunden dauern.", homeLabel: "Startseite", plansLabel: "Pläne", teamLabel: "Team", meLabel: "Ich", alertEnterAmount: "Bitte geben Sie einen gültigen Betrag ein.", alertMinAmount: "Die Mindestauszahlung beträgt 10 USDT.", alertAddress: "Bitte geben Sie eine Auszahlungsadresse ein.", alertPassword: "Bitte geben Sie Ihr Passwort ein.", alertSessionExpired: "Sitzung abgelaufen. Bitte erneut anmelden.", alertIncorrectPassword: "Falsches Passwort.", alertInsufficientFunds: "Unzureichende Mittel zur Deckung des Auszahlungsbetrags.", alertCooldown: (time) => `Sie können in ${time} eine weitere Auszahlung vornehmen.`, alertSuccess: (amount, method, address) => `Auszahlungsantrag für ${amount} USDT über ${method} an die Adresse ${address} wurde eingereicht.` },
+            ru: { pageTitle: "Вывод", withdrawalAmountLabel: "Доступно для вывода", paymentMethodLabel: "Способ оплаты", enterAmountPlaceholder: "Сумма вывода (Мин: 10 USDT)", addressPlaceholder: "Адрес для вывода", passwordPlaceholder: "Пароль", handlingFeeLabel: "Комиссия (5%)", youWillReceiveLabel: "Вы получите", confirmButton: "Подтвердить вывод", maxButton: "МАКС", disclaimer: "Убедитесь, что адрес вывода соответствует выбранной сети. Обработка вывода может занять до 24 часов.", homeLabel: "Главная", plansLabel: "Планы", teamLabel: "Команда", meLabel: "Я", alertEnterAmount: "Пожалуйста, введите действительную сумму.", alertMinAmount: "Минимальная сумма вывода 10 USDT.", alertAddress: "Пожалуйста, введите адрес для вывода.", alertPassword: "Пожалуйста, введите ваш пароль.", alertSessionExpired: "Сессия истекла. Пожалуйста, войдите снова.", alertIncorrectPassword: "Неверный пароль.", alertInsufficientFunds: "Недостаточно средств для покрытия суммы вывода.", alertCooldown: (time) => `Вы можете сделать следующий вывод через ${time}.`, alertSuccess: (amount, method, address) => `Запрос на вывод ${amount} USDT через ${method} на адрес ${address} отправлен.` },
+            hi: { pageTitle: "निकालें", withdrawalAmountLabel: "निकासी के लिए उपलब्ध", paymentMethodLabel: "भुगतान विधि", enterAmountPlaceholder: "निकासी राशि (न्यूनतम: 10 USDT)", addressPlaceholder: "निकासी पता", passwordPlaceholder: "पासवर्ड", handlingFeeLabel: "हैंडलिंग शुल्क (5%)", youWillReceiveLabel: "आपको प्राप्त होगा", confirmButton: "निकासी की पुष्टि करें", maxButton: "अधिकतम", disclaimer: "कृपया सुनिश्चित करें कि निकासी का पता चयनित नेटवर्क से मेल खाता है। निकासी की प्रक्रिया में 24 घंटे तक लग सकते हैं।", homeLabel: "होम", plansLabel: "योजनाएं", teamLabel: "टीम", meLabel: "मैं", alertEnterAmount: "कृपया एक वैध राशि दर्ज करें।", alertMinAmount: "न्यूनतम निकासी 10 USDT है।", alertAddress: "कृपया एक निकासी पता दर्ज करें।", alertPassword: "कृपया अपना पासवर्ड दर्ज करें।", alertSessionExpired: "सत्र समाप्त हो गया। कृपया फिर से लॉगिन करें।", alertIncorrectPassword: "गलत पासवर्ड।", alertInsufficientFunds: "निकासी राशि को कवर करने के लिए अपर्याप्त धनराशि।", alertCooldown: (time) => `आप ${time} में एक और निकासी कर सकते हैं।`, alertSuccess: (amount, method, address) => `${amount} USDT को ${method} के माध्यम से ${address} पते पर निकालने का अनुरोध प्रस्तुत किया गया है।` },
+            zh: { pageTitle: "提现", withdrawalAmountLabel: "可提现金额", paymentMethodLabel: "支付方式", enterAmountPlaceholder: "提现金额 (最低: 10 USDT)", addressPlaceholder: "提现地址", passwordPlaceholder: "密码", handlingFeeLabel: "手续费 (5%)", youWillReceiveLabel: "您将收到", confirmButton: "确认提现", maxButton: "最大", disclaimer: "请确保提现地址与所选网络匹配。提现处理最多可能需要24小时。", homeLabel: "首页", plansLabel: "计划", teamLabel: "团队", meLabel: "我的", alertEnterAmount: "请输入有效金额。", alertMinAmount: "最低提现金额为10 USDT。", alertAddress: "请输入提现地址。", alertPassword: "请输入您的密码。", alertSessionExpired: "会话已过期，请重新登录。", alertIncorrectPassword: "密码不正确。", alertInsufficientFunds: "资金不足，无法支付提款金额。", alertCooldown: (time) => `您可以在 ${time} 后再次提现。`, alertSuccess: (amount, method, address) => `已提交通过 ${method} 向地址 ${address} 提现 ${amount} USDT 的请求。` }
+        };
+        
+        const WITHDRAWAL_FEE_PERCENTAGE = 0.05;
+        const WITHDRAWAL_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+        let userData = {
+            withdrawableAssets: null, 
+            lastWithdrawalTimestamp: null
+        };
+
+        let currentLanguage = 'en';
+
+        const saveUserData = () => localStorage.setItem('userData', JSON.stringify(userData));
+        const loadUserData = () => {
+            const savedData = localStorage.getItem('userData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            }
+            // ====================================================================
+            // IMPLEMENT YOUR MATHEMATICAL FORMULA HERE
+            // This is where your app logic calculates and sets the user's profit.
+            // For example:
+            // userData.withdrawableAssets = calculateUserProfitFromServer();
+            // ====================================================================
+        };
+
+        const updateUI = () => {
+            const balance = userData.withdrawableAssets || 0;
+            document.getElementById('withdrawable-balance').textContent = `${balance.toFixed(2)} USDT`;
+        };
+        
+        const changeLanguage = (lang) => {
+            currentLanguage = lang;
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            localStorage.setItem('selectedLanguage', lang);
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('withdrawal-amount-label').textContent = t.withdrawalAmountLabel;
+            document.getElementById('payment-method-label').textContent = t.paymentMethodLabel;
+            document.getElementById('handling-fee-label').textContent = t.handlingFeeLabel;
+            document.getElementById('you-will-receive-label').textContent = t.youWillReceiveLabel;
+            document.getElementById('confirm-button').textContent = t.confirmButton;
+            document.getElementById('max-button').textContent = t.maxButton;
+            document.getElementById('withdrawal-disclaimer').textContent = t.disclaimer;
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+            
+            document.getElementById('amount-input').placeholder = t.enterAmountPlaceholder;
+            document.getElementById('address-input').placeholder = t.addressPlaceholder;
+            document.getElementById('password-input').placeholder = t.passwordPlaceholder;
+        };
+        
+        const showNotification = (isSuccess, message) => {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const msgElement = document.getElementById('notification-message');
+            notification.className = 'notification';
+            if (isSuccess) { notification.classList.add('success'); icon.innerHTML = '<i class="fas fa-check-circle"></i>'; } 
+            else { notification.classList.add('error'); icon.innerHTML = '<i class="fas fa-times-circle"></i>'; }
+            msgElement.textContent = message;
+            notification.style.display = 'block';
+        };
+
+        const closeNotification = () => document.getElementById('notification').style.display = 'none';
+        
+        const formatCooldownTime = (ms) => {
+            let seconds = Math.floor(ms / 1000); let minutes = Math.floor(seconds / 60); let hours = Math.floor(minutes / 60); minutes = minutes % 60;
+            return `${hours}h ${minutes}m`;
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+
+            const bep20Method = document.getElementById('bep20-method');
+            const trc20Method = document.getElementById('trc20-method');
+            const amountInput = document.getElementById('amount-input');
+            const feeValue = document.getElementById('handling-fee-value');
+            const receiptAmount = document.getElementById('receipt-amount');
+            const maxButton = document.getElementById('max-button');
+
+            document.getElementById('back-button').addEventListener('click', () => window.location.href = 'dashboard.html');
+            document.getElementById('language-selector').addEventListener('change', (e) => changeLanguage(e.target.value));
+            document.getElementById('notification-close').addEventListener('click', closeNotification);
+
+            bep20Method.addEventListener('click', () => { bep20Method.classList.add('selected'); trc20Method.classList.remove('selected'); });
+            trc20Method.addEventListener('click', () => { trc20Method.classList.add('selected'); bep20Method.classList.remove('selected'); });
+
+            amountInput.addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                const fee = amount * WITHDRAWAL_FEE_PERCENTAGE;
+                const amountToReceive = amount - fee;
+                feeValue.textContent = `${fee.toFixed(2)} USDT`;
+                receiptAmount.textContent = `${amountToReceive > 0 ? amountToReceive.toFixed(2) : '0.00'} USDT`;
+            });
+
+            maxButton.addEventListener('click', function() {
+                const balance = userData.withdrawableAssets || 0;
+                amountInput.value = balance;
+                amountInput.dispatchEvent(new Event('input'));
+            });
+
+            document.getElementById('confirm-button').addEventListener('click', function() {
+                const t = translations[currentLanguage];
+                const amountStr = amountInput.value;
+                const address = document.getElementById('address-input').value;
+                const password = document.getElementById('password-input').value;
+                const withdrawableBalance = userData.withdrawableAssets || 0;
+                
+                const now = Date.now();
+                if (userData.lastWithdrawalTimestamp && (now - userData.lastWithdrawalTimestamp < WITHDRAWAL_COOLDOWN_MS)) {
+                    const remainingTime = WITHDRAWAL_COOLDOWN_MS - (now - userData.lastWithdrawalTimestamp);
+                    showNotification(false, t.alertCooldown(formatCooldownTime(remainingTime)));
+                    return;
+                }
+
+                if (!amountStr || isNaN(amountStr) || parseFloat(amountStr) <= 0) { showNotification(false, t.alertEnterAmount); return; }
+                const amount = parseFloat(amountStr);
+                if (amount > withdrawableBalance) { showNotification(false, t.alertInsufficientFunds); return; }
+                if (amount < 10) { showNotification(false, t.alertMinAmount); return; }
+                if (!address) { showNotification(false, t.alertAddress); return; }
+                if (!password) { showNotification(false, t.alertPassword); return; }
+                
+                const userDatabase = JSON.parse(localStorage.getItem('userDatabase')) || {};
+                const currentUser = localStorage.getItem('currentUser');
+                if (!currentUser || !userDatabase[currentUser] || userDatabase[currentUser].password !== password) {
+                    showNotification(false, t.alertIncorrectPassword);
+                    return;
+                }
+                
+                userData.withdrawableAssets -= amount;
+                userData.lastWithdrawalTimestamp = now;
+                saveUserData();
+                updateUI();
+                
+                const selectedMethod = bep20Method.classList.contains('selected') ? 'BEP20' : 'TRC20';
+                showNotification(true, t.alertSuccess(amount.toFixed(2), selectedMethod, address));
+                
+                amountInput.value = '';
+                document.getElementById('address-input').value = '';
+                document.getElementById('password-input').value = '';
+                amountInput.dispatchEvent(new Event('input'));
+            });
+            
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+            updateUI();
+        });
+    </script>
+</body>
+</html>

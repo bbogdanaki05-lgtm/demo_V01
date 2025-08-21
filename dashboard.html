@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CryptoPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #1a1a1a; color: #e0e0e0; padding-bottom: 80px; line-height: 1.6; }
+        .header { position: fixed; top: 0; left: 0; right: 0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background-color: #1e1e1e; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .logo-container { display: flex; align-items: center; }
+        .logo { width: 40px; height: 40px; margin-right: 10px; filter: brightness(0) invert(0.8); }
+        .company-name { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .header-right { display: flex; align-items: center; }
+        .telegram-icon { width: 30px; height: 30px; cursor: pointer; margin-right: 15px; filter: invert(88%) sepia(21%) saturate(428%) hue-rotate(162deg) brightness(105%) contrast(89%); transition: transform 0.2s; }
+        .telegram-icon:hover { transform: scale(1.1); }
+        .language-selector { padding: 8px 12px; border-radius: 5px; border: 1px solid #555; background-color: #333; color: #e0e0e0; cursor: pointer; outline: none; }
+        .main-content { margin-top: 70px; padding: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .slideshow { width: 100%; height: 200px; overflow: hidden; position: relative; border-radius: 16px; margin-bottom: 20px; }
+        .slide { width: 100%; height: 100%; position: absolute; opacity: 0; transition: opacity 1s ease-in-out; background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .slide.active { opacity: 1; }
+        .section { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); border: 1px solid #3a3a3a; }
+        .section-title { font-size: 18px; color: #87ceeb; margin-bottom: 15px; text-align: center; font-weight: 600; letter-spacing: 0.5px; }
+        .quick-actions-container { display: flex; justify-content: space-around; text-align: center; }
+        .action-square { width: 80px; height: 80px; background-color: #333; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s; color: #87ceeb; font-weight: bold; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2); font-size: 30px; }
+        .action-square:hover { background-color: #444; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+        .action-label { margin-top: 10px; font-weight: normal; font-size: 14px; color: #e0e0e0; }
+        .assets-container { display: flex; justify-content: space-between; gap: 10px; }
+        .assets-box { flex: 1; background-color: #333; border-radius: 12px; padding: 15px; text-align: center; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+        .assets-title { font-size: 14px; color: #aaa; margin-bottom: 8px; }
+        .assets-amount { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .info-boxes-container { display: flex; flex-direction: column; gap: 15px; }
+        .info-box { padding: 20px; background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 12px; border: 1px solid #3a3a3a; cursor: pointer; transition: all 0.3s ease; color: #e0e0e0; font-size: 16px; font-weight: 600; }
+        .info-box:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); border-color: #87ceeb; }
+        .bottom-menu { position: fixed; bottom: 0; left: 0; right: 0; background-color: #1e1e1e; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 25%; }
+        .menu-icon { width: 30px; height: 30px; border-radius: 50%; background-color: #333; margin-bottom: 5px; display: flex; justify-content: center; align-items: center; color: #87ceeb; font-size: 16px; transition: all 0.3s; }
+        .menu-label { font-size: 12px; color: #e0e0e0; transition: color 0.3s; }
+        .menu-item.active .menu-icon { background-color: #87ceeb; color: #1e1e1e; }
+        .menu-item.active .menu-label { color: #87ceeb; }
+        .back-to-top { position: fixed; bottom: 80px; right: 20px; width: 50px; height: 50px; background-color: #87ceeb; color: #1e1e1e; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; opacity: 0; transition: all 0.3s; z-index: 99; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .back-to-top:hover { background-color: #6cb4d8; }
+        .back-to-top.visible { opacity: 1; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/40" alt="Company Logo" class="logo">
+            <div class="company-name" id="company-name"></div>
+        </div>
+        <div class="header-right">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="telegram-icon" id="telegram-icon">
+           <select class="language-selector" id="language-selector">
+                <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="ru">Русский</option> <option value="hi">हिन्दी</option> <option value="zh">中文</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="slideshow">
+            <div class="slide active" style="background-image: url('ong/1.png')"></div>
+            <div class="slide" style="background-image: url('ong/2.png')"></div>
+            <div class="slide" style="background-image: url('ong/4.png')"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" id="quick-actions-title"></div>
+            <div class="quick-actions-container">
+                <div class="action-container" onclick="window.location.href='recharge.html'">
+                    <div class="action-square"><i class="fas fa-wallet"></i></div>
+                    <div class="action-label" id="recharge-label"></div>
+                </div>
+                <div class="action-container" onclick="window.location.href='withdraw.html'">
+                    <div class="action-square"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="action-label" id="withdraw-label"></div>
+                </div>
+                <div class="action-container" onclick="window.location.href='invite.html'">
+                    <div class="action-square"><i class="fas fa-user-plus"></i></div>
+                    <div class="action-label" id="invite-label"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" id="my-assets-title"></div>
+            <div class="assets-container">
+                <div class="assets-box">
+                    <div class="assets-title" id="total-assets-label"></div>
+                    <div class="assets-amount">0.00 USDT</div>
+                </div>
+                <div class="assets-box">
+                    <div class="assets-title" id="active-assets-label"></div>
+                    <div class="assets-amount">0.00 USDT</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" id="information-title"></div>
+            <div class="info-boxes-container">
+                <div class="info-box" onclick="window.location.href='company-profile.html'" id="company-profile-label"></div>
+                <div class="info-box" onclick="window.location.href='recharge-tutorial.html'" id="how-to-recharge-label"></div>
+                <div class="info-box" onclick="window.location.href='how-to-withdraw.html'" id="how-to-withdraw-label"></div>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="bottom-menu">
+        <div class="menu-item active" onclick="window.location.href='dashboard.html'">
+            <div class="menu-icon"><i class="fas fa-home"></i></div>
+            <div class="menu-label" id="home-label"></div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='plans.html'">
+            <div class="menu-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="menu-label" id="plans-label"></div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='invite.html'">
+            <div class="menu-icon"><i class="fas fa-users"></i></div>
+            <div class="menu-label" id="team-label"></div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='me.html'">
+            <div class="menu-icon"><i class="fas fa-user"></i></div>
+            <div class="menu-label" id="me-label"></div>
+        </div>
+    </nav>
+
+    <div class="back-to-top" id="back-to-top">↑</div>
+
+    <script>
+        const translations = {
+            en: { companyName: "CryptoPro", rechargeLabel: "Recharge", withdrawLabel: "Withdraw", inviteLabel: "Invite Friends", totalAssetsLabel: "Total Assets", activeAssetsLabel: "Active Assets", companyProfileLabel: "Company Profile", howToRechargeLabel: "How to RECHARGE", howToWithdrawLabel: "How to WITHDRAW", homeLabel: "Home", plansLabel: "Plans", teamLabel: "Team", meLabel: "Me", quickActionsTitle: "Quick Actions", myAssetsTitle: "My Assets", informationTitle: "Information" },
+            es: { companyName: "CryptoPro", rechargeLabel: "Recargar", withdrawLabel: "Retirar", inviteLabel: "Invitar Amigos", totalAssetsLabel: "Activos Totales", activeAssetsLabel: "Activos Activos", companyProfileLabel: "Perfil de la Empresa", howToRechargeLabel: "Cómo RECARGAR", howToWithdrawLabel: "Cómo RETIRAR", homeLabel: "Inicio", plansLabel: "Planes", teamLabel: "Equipo", meLabel: "Yo", quickActionsTitle: "Acciones Rápidas", myAssetsTitle: "Mis Activos", informationTitle: "Información" },
+            fr: { companyName: "CryptoPro", rechargeLabel: "Recharger", withdrawLabel: "Retirer", inviteLabel: "Inviter des Amis", totalAssetsLabel: "Actifs Totaux", activeAssetsLabel: "Actifs Actifs", companyProfileLabel: "Profil de l'Entreprise", howToRechargeLabel: "Comment RECHARGER", howToWithdrawLabel: "Comment RETIRER", homeLabel: "Accueil", plansLabel: "Plans", teamLabel: "Équipe", meLabel: "Moi", quickActionsTitle: "Actions Rapides", myAssetsTitle: "Mes Actifs", informationTitle: "Information" },
+            de: { companyName: "CryptoPro", rechargeLabel: "Aufladen", withdrawLabel: "Abheben", inviteLabel: "Freunde Einladen", totalAssetsLabel: "Gesamtvermögen", activeAssetsLabel: "Aktive Vermögenswerte", companyProfileLabel: "Firmenprofil", howToRechargeLabel: "Wie man AUFLADET", howToWithdrawLabel: "Wie man ABHEBT", homeLabel: "Startseite", plansLabel: "Pläne", teamLabel: "Team", meLabel: "Ich", quickActionsTitle: "Schnellaktionen", myAssetsTitle: "Meine Vermögenswerte", informationTitle: "Informationen" },
+            ru: { companyName: "CryptoPro", rechargeLabel: "Пополнить", withdrawLabel: "Вывести", inviteLabel: "Пригласить Друзей", totalAssetsLabel: "Всего Активов", activeAssetsLabel: "Активные Активы", companyProfileLabel: "Профиль Компании", howToRechargeLabel: "Как ПОПОЛНИТЬ", howToWithdrawLabel: "Как ВЫВЕСТИ", homeLabel: "Главная", plansLabel: "Планы", teamLabel: "Команда", meLabel: "Я", quickActionsTitle: "Быстрые Действия", myAssetsTitle: "Мои Активы", informationTitle: "Информация" },
+            hi: { companyName: "CryptoPro", rechargeLabel: "रिचार्ज", withdrawLabel: "निकालना", inviteLabel: "दोस्तों को आमंत्रित करें", totalAssetsLabel: "कुल संपत्ति", activeAssetsLabel: "सक्रिय संपत्ति", companyProfileLabel: "कंपनी प्रोफाइल", howToRechargeLabel: "कैसे रिचार्ज करें", howToWithdrawLabel: "कैसे निकालना है", homeLabel: "होम", plansLabel: "योजनाएं", teamLabel: "टीम", meLabel: "मैं", quickActionsTitle: "त्वरित कार्रवाई", myAssetsTitle: "मेरी संपत्ति", informationTitle: "जानकारी" },
+            zh: { companyName: "CryptoPro", rechargeLabel: "充值", withdrawLabel: "提现", inviteLabel: "邀请朋友", totalAssetsLabel: "总资产", activeAssetsLabel: "活跃资产", companyProfileLabel: "公司简介", howToRechargeLabel: "如何充值", howToWithdrawLabel: "如何提现", homeLabel: "首页", plansLabel: "计划", teamLabel: "团队", meLabel: "我的", quickActionsTitle: "快捷操作", myAssetsTitle: "我的资产", informationTitle: "信息" }
+        };
+
+        let currentLanguage = 'en';
+
+        // FIX: Centralized function to change and save language choice
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('selectedLanguage', lang); // Save the choice
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('company-name').textContent = t.companyName;
+            document.getElementById('recharge-label').textContent = t.rechargeLabel;
+            document.getElementById('withdraw-label').textContent = t.withdrawLabel;
+            document.getElementById('invite-label').textContent = t.inviteLabel;
+            document.getElementById('total-assets-label').textContent = t.totalAssetsLabel;
+            document.getElementById('active-assets-label').textContent = t.activeAssetsLabel;
+            document.getElementById('company-profile-label').textContent = t.companyProfileLabel;
+            document.getElementById('how-to-recharge-label').textContent = t.howToRechargeLabel;
+            document.getElementById('how-to-withdraw-label').textContent = t.howToWithdrawLabel;
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+            document.getElementById('quick-actions-title').textContent = t.quickActionsTitle;
+            document.getElementById('my-assets-title').textContent = t.myAssetsTitle;
+            document.getElementById('information-title').textContent = t.informationTitle;
+        }
+
+        function checkAuth() {
+            // Your authentication logic here
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            document.getElementById('telegram-icon').addEventListener('click', () => window.open('https://t.me/yourcompanychannel', '_blank'));
+            
+            document.getElementById('language-selector').addEventListener('change', (e) => changeLanguage(e.target.value));
+            
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                backToTopButton.classList.toggle('visible', window.pageYOffset > 300);
+            });
+            backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            
+            if(slides.length > 0) {
+                setInterval(nextSlide, 3000);
+            }
+            
+            // FIX: Load the saved language on page start
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>

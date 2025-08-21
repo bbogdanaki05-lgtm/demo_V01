@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Investment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #1a1a1a; color: #e0e0e0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; padding: 15px 20px; display: flex; justify-content: flex-end; align-items: center; background-color: #1e1e1e; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .telegram-icon { width: 30px; height: 30px; cursor: pointer; filter: invert(88%) sepia(21%) saturate(428%) hue-rotate(162deg) brightness(105%) contrast(89%); transition: transform 0.2s; }
+        .telegram-icon:hover { transform: scale(1.1); }
+        .language-selector { padding: 8px 12px; border-radius: 5px; border: 1px solid #555; background-color: #333; color: #e0e0e0; cursor: pointer; outline: none; margin-left: 15px; }
+        .main-content { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 600px; }
+        .logo { width: 100px; height: 100px; margin-bottom: 15px; filter: brightness(0) invert(0.8); }
+        .company-name { font-size: 24px; font-weight: bold; margin-bottom: 30px; color: #87ceeb; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+        .auth-box { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); border: 1px solid #3a3a3a; width: 100%; }
+        .auth-tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #3a3a3a; }
+        .auth-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; border-bottom: 3px solid transparent; color: #aaa; transition: all 0.3s; margin-bottom: -1px; }
+        .auth-tab.active { border-bottom-color: #87ceeb; color: #87ceeb; font-weight: bold; }
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-field { width: 100%; padding: 15px; border-radius: 8px; border: 1px solid #555; background-color: #2a2a2a; color: #e0e0e0; font-size: 16px; transition: border-color 0.3s; }
+        .input-field:focus { outline: none; border-color: #87ceeb; }
+        .error-message { color: #e74c3c; font-size: 13px; margin-top: 5px; text-align: left; display: none; }
+        .auth-button { width: 100%; padding: 12px; background: linear-gradient(45deg, #87ceeb, #6cb4d8); color: #1e1e1e; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .auth-button:hover { background: linear-gradient(45deg, #6cb4d8, #87ceeb); box-shadow: 0 4px 10px rgba(108, 180, 216, 0.3); }
+        .toggle-password { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #aaa; font-size: 18px; }
+        .switch-form-text { text-align: center; margin-top: 20px; font-size: 14px; color: #aaa; }
+        .switch-form-link { color: #87ceeb; cursor: pointer; font-weight: bold; text-decoration: none; }
+        .switch-form-link:hover { text-decoration: underline; }
+        .notification { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #2a2a2a; color: white; padding: 20px 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); z-index: 2000; text-align: center; display: none; min-width: 250px; border: 1px solid #3a3a3a; }
+        .notification.success { background: linear-gradient(145deg, #2a2a2a, #1e3c29); border-color: #2ecc71; }
+        .notification.error { background: linear-gradient(145deg, #2a2a2a, #3c1e1e); border-color: #e74c3c; }
+        .notification-icon { font-size: 40px; margin-bottom: 15px; }
+        .success .notification-icon { color: #2ecc71; }
+        .error .notification-icon { color: #e74c3c; }
+        .notification-message { font-size: 18px; margin-bottom: 15px; }
+        .notification-close { padding: 8px 20px; background-color: #87ceeb; color: #1e1e1e; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="telegram-icon" id="telegram-icon">
+        <select class="language-selector" id="language-selector">
+            <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="ru">Русский</option> <option value="hi">हिन्दी</option> <option value="zh">中文</option>
+        </select>
+    </div>
+    
+    <div class="main-content">
+        <img src="https://via.placeholder.com/120" alt="Company Logo" class="logo">
+        <h1 class="company-name" id="company-name">CryptoPro</h1>
+        
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <div class="auth-tab" id="login-tab">Log In</div>
+                <div class="auth-tab active" id="signup-tab">Sign Up</div>
+            </div>
+            
+            <div id="login-form" style="display: none;">
+                <div class="input-group"> <input type="email" id="email" class="input-field" placeholder="E-mail"> <div class="error-message" id="email-error"></div> </div>
+                <div class="input-group"> <input type="password" id="password" class="input-field" placeholder="Password"> <i class="fas fa-eye-slash toggle-password" id="toggle-login-password"></i> <div class="error-message" id="password-error"></div> </div>
+                <button class="auth-button" id="login-button">Log In</button>
+                <div class="switch-form-text"> <span id="login-switch-text"></span> <a class="switch-form-link" id="login-switch-link"></a> </div>
+            </div>
+            
+            <div id="signup-form">
+                <div class="input-group"> <input type="email" id="signup-email" class="input-field" placeholder="E-mail"> <div class="error-message" id="signup-email-error"></div> </div>
+                <div class="input-group"> <input type="password" id="signup-password" class="input-field" placeholder="Password"> <i class="fas fa-eye-slash toggle-password" id="toggle-signup-password"></i> <div class="error-message" id="signup-password-error"></div> </div>
+                <div class="input-group"> <input type="password" id="signup-confirm" class="input-field" placeholder="Confirm Password"> <i class="fas fa-eye-slash toggle-password" id="toggle-confirm-password"></i> <div class="error-message" id="signup-confirm-error"></div> </div>
+                <div class="input-group"> <input type="text" id="signup-invite" class="input-field" placeholder="Invitation Code"> <div class="error-message" id="signup-invite-error"></div> </div>
+                <button class="auth-button" id="signup-button">Sign Up</button>
+                <div class="switch-form-text"> <span id="signup-switch-text"></span> <a class="switch-form-link" id="signup-switch-link"></a> </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-icon" id="notification-icon"></div> <div class="notification-message" id="notification-message"></div> <button class="notification-close" id="notification-close">OK</button>
+    </div>
+
+    <script>
+        const userDatabase = JSON.parse(localStorage.getItem('userDatabase')) || {};
+        
+        const translations = {
+            en: { companyName: "CryptoPro", loginTab: "Log In", signupTab: "Sign Up", emailPlaceholder: "E-mail", passwordPlaceholder: "Password", confirmPasswordPlaceholder: "Confirm Password", invitationPlaceholder: "Invitation Code (min 6 chars)", loginButton: "Log In", signupButton: "Sign Up", loginSwitchText: "Don't have an account?", signupSwitchText: "Already have an account?", switchToSignup: "Sign Up", switchToLogin: "Log In", errors: { emailRequired: "Email is required", emailInvalid: "Please enter a valid email address", emailExists: "This email is already registered", passwordRequired: "Password is required", passwordShort: "Password must be at least 6 characters", confirmPasswordRequired: "Please confirm your password", passwordsDontMatch: "Passwords don't match", invitationRequired: "Invitation code is required", invitationShort: "Invitation code must be at least 6 characters", loginSuccess: "Login successful! Redirecting...", signupSuccess: "Sign up successful! Redirecting...", incorrectCredentials: "Incorrect email or password" } },
+            es: { companyName: "CryptoPro", loginTab: "Iniciar Sesión", signupTab: "Registrarse", emailPlaceholder: "Correo Electrónico", passwordPlaceholder: "Contraseña", confirmPasswordPlaceholder: "Confirmar Contraseña", invitationPlaceholder: "Código de Invitación (mín 6 caracteres)", loginButton: "Iniciar Sesión", signupButton: "Registrarse", loginSwitchText: "¿No tienes una cuenta?", signupSwitchText: "¿Ya tienes una cuenta?", switchToSignup: "Registrarse", switchToLogin: "Iniciar Sesión", errors: { emailRequired: "El correo electrónico es requerido", emailInvalid: "Por favor ingrese un correo electrónico válido", emailExists: "Este correo electrónico ya está registrado", passwordRequired: "La contraseña es requerida", passwordShort: "La contraseña debe tener al menos 6 caracteres", confirmPasswordRequired: "Por favor confirme su contraseña", passwordsDontMatch: "Las contraseñas no coinciden", invitationRequired: "El código de invitación es requerido", invitationShort: "El código de invitación debe tener al menos 6 caracteres", loginSuccess: "¡Inicio de sesión exitoso! Redirigiendo...", signupSuccess: "¡Registro exitoso! Redirigiendo...", incorrectCredentials: "Correo electrónico o contraseña incorrectos" } },
+            fr: { companyName: "CryptoPro", loginTab: "Se Connecter", signupTab: "S'inscrire", emailPlaceholder: "E-mail", passwordPlaceholder: "Mot de passe", confirmPasswordPlaceholder: "Confirmez le mot de passe", invitationPlaceholder: "Code d'invitation (min 6 car.)", loginButton: "Se Connecter", signupButton: "S'inscrire", loginSwitchText: "Pas encore de compte ?", signupSwitchText: "Déjà un compte ?", switchToSignup: "S'inscrire", switchToLogin: "Se Connecter", errors: { emailRequired: "L'e-mail est requis", emailInvalid: "Veuillez entrer une adresse e-mail valide", emailExists: "Cet e-mail est déjà enregistré", passwordRequired: "Le mot de passe est requis", passwordShort: "Le mot de passe doit comporter au moins 6 caractères", confirmPasswordRequired: "Veuillez confirmer votre mot de passe", passwordsDontMatch: "Les mots de passe ne correspondent pas", invitationRequired: "Le code d'invitation est requis", invitationShort: "Le code d'invitation doit comporter au moins 6 caractères", loginSuccess: "Connexion réussie ! Redirection...", signupSuccess: "Inscription réussie ! Redirection...", incorrectCredentials: "E-mail ou mot de passe incorrect" } },
+            de: { companyName: "CryptoPro", loginTab: "Anmelden", signupTab: "Registrieren", emailPlaceholder: "E-Mail", passwordPlaceholder: "Passwort", confirmPasswordPlaceholder: "Passwort bestätigen", invitationPlaceholder: "Einladungscode (min. 6 Zeichen)", loginButton: "Anmelden", signupButton: "Registrieren", loginSwitchText: "Kein Konto?", signupSwitchText: "Bereits ein Konto?", switchToSignup: "Registrieren", switchToLogin: "Anmelden", errors: { emailRequired: "E-Mail ist erforderlich", emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein", emailExists: "Diese E-Mail ist bereits registriert", passwordRequired: "Passwort ist erforderlich", passwordShort: "Das Passwort muss mindestens 6 Zeichen lang sein", confirmPasswordRequired: "Bitte bestätigen Sie Ihr Passwort", passwordsDontMatch: "Passwörter stimmen nicht überein", invitationRequired: "Einladungscode ist erforderlich", invitationShort: "Der Einladungscode muss mindestens 6 Zeichen lang sein", loginSuccess: "Anmeldung erfolgreich! Weiterleitung...", signupSuccess: "Registrierung erfolgreich! Weiterleitung...", incorrectCredentials: "Falsche E-Mail oder falsches Passwort" } },
+            ru: { companyName: "CryptoPro", loginTab: "Войти", signupTab: "Регистрация", emailPlaceholder: "Эл. почта", passwordPlaceholder: "Пароль", confirmPasswordPlaceholder: "Подтвердите пароль", invitationPlaceholder: "Код приглашения (мин. 6 симв.)", loginButton: "Войти", signupButton: "Регистрация", loginSwitchText: "Нет аккаунта?", signupSwitchText: "Уже есть аккаунт?", switchToSignup: "Регистрация", switchToLogin: "Войти", errors: { emailRequired: "Требуется электронная почта", emailInvalid: "Пожалуйста, введите действительный адрес электронной почты", emailExists: "Этот адрес электронной почты уже зарегистрирован", passwordRequired: "Требуется пароль", passwordShort: "Пароль должен содержать не менее 6 символов", confirmPasswordRequired: "Пожалуйста, подтвердите ваш пароль", passwordsDontMatch: "Пароли не совпадают", invitationRequired: "Требуется код приглашения", invitationShort: "Код приглашения должен содержать не менее 6 символов", loginSuccess: "Вход выполнен успешно! Перенаправление...", signupSuccess: "Регистрация прошла успешно! Перенаправление...", incorrectCredentials: "Неверный адрес электронной почты или пароль" } },
+            hi: { companyName: "CryptoPro", loginTab: "लॉग इन करें", signupTab: "साइन अप करें", emailPlaceholder: "ईमेल", passwordPlaceholder: "पासवर्ड", confirmPasswordPlaceholder: "पासवर्ड की पुष्टि करें", invitationPlaceholder: "आमंत्रण कोड (न्यूनतम 6 अक्षर)", loginButton: "लॉग इन करें", signupButton: "साइन अप करें", loginSwitchText: "खाता नहीं है?", signupSwitchText: "पहले से ही खाता है?", switchToSignup: "साइन अप करें", switchToLogin: "लॉग इन करें", errors: { emailRequired: "ईमेल आवश्यक है", emailInvalid: "कृपया एक वैध ईमेल पता दर्ज करें", emailExists: "यह ईमेल पहले से पंजीकृत है", passwordRequired: "पासवर्ड आवश्यक है", passwordShort: "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए", confirmPasswordRequired: "कृपया अपने पासवर्ड की पुष्टि करें", passwordsDontMatch: "पासवर्ड मेल नहीं खाते", invitationRequired: "आमंत्रण कोड आवश्यक है", invitationShort: "आमंत्रण कोड कम से कम 6 अक्षरों का होना चाहिए", loginSuccess: "लॉगिन सफल! रीडायरेक्ट किया जा रहा है...", signupSuccess: "साइन अप सफल! रीडायरेक्ट किया जा रहा है...", incorrectCredentials: "गलत ईमेल या पासवर्ड" } },
+            zh: { companyName: "CryptoPro", loginTab: "登录", signupTab: "注册", emailPlaceholder: "电子邮件", passwordPlaceholder: "密码", confirmPasswordPlaceholder: "确认密码", invitationPlaceholder: "邀请码 (最少6个字符)", loginButton: "登录", signupButton: "注册", loginSwitchText: "没有帐户？", signupSwitchText: "已有帐户？", switchToSignup: "注册", switchToLogin: "登录", errors: { emailRequired: "需要电子邮件", emailInvalid: "请输入有效的电子邮件地址", emailExists: "该电子邮件已被注册", passwordRequired: "需要密码", passwordShort: "密码必须至少为6个字符", confirmPasswordRequired: "请确认您的密码", passwordsDontMatch: "密码不匹配", invitationRequired: "需要邀请码", invitationShort: "邀请码必须至少为6个字符", loginSuccess: "登录成功！正在重定向...", signupSuccess: "注册成功！正在重定向...", incorrectCredentials: "电子邮件或密码不正确" } }
+        };
+
+        let currentLanguage = 'en';
+
+        // FIX: Centralized function to change language and SAVE the choice
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('selectedLanguage', lang); // Save the choice
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('company-name').textContent = t.companyName;
+            document.getElementById('login-tab').textContent = t.loginTab;
+            document.getElementById('signup-tab').textContent = t.signupTab;
+            
+            document.getElementById('email').placeholder = t.emailPlaceholder;
+            document.getElementById('password').placeholder = t.passwordPlaceholder;
+            document.getElementById('login-button').textContent = t.loginButton;
+            document.getElementById('login-switch-text').textContent = t.loginSwitchText;
+            document.getElementById('login-switch-link').textContent = t.switchToSignup;
+            
+            document.getElementById('signup-email').placeholder = t.emailPlaceholder;
+            document.getElementById('signup-password').placeholder = t.passwordPlaceholder;
+            document.getElementById('signup-confirm').placeholder = t.confirmPasswordPlaceholder;
+            document.getElementById('signup-invite').placeholder = t.invitationPlaceholder;
+            document.getElementById('signup-button').textContent = t.signupButton;
+            document.getElementById('signup-switch-text').textContent = t.signupSwitchText;
+            document.getElementById('signup-switch-link').textContent = t.switchToLogin;
+        }
+
+        function showNotification(isSuccess, message) {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const msgElement = document.getElementById('notification-message');
+            notification.className = 'notification';
+            if (isSuccess) { notification.classList.add('success'); icon.innerHTML = '<i class="fas fa-check-circle"></i>'; } 
+            else { notification.classList.add('error'); icon.innerHTML = '<i class="fas fa-times-circle"></i>'; }
+            msgElement.textContent = message;
+            notification.style.display = 'block';
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').style.display = 'none';
+        }
+
+        function validateEmail(email) {
+            return String(email).toLowerCase().match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+        }
+
+        function togglePasswordVisibility(inputId, toggleIcon) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(toggleIcon);
+            if (input.type === 'password') { input.type = 'text'; icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); } 
+            else { input.type = 'password'; icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); }
+        }
+
+        function switchAuthForm(formToShow) {
+            if (formToShow === 'login') {
+                document.getElementById('login-form').style.display = 'block'; document.getElementById('signup-form').style.display = 'none'; document.getElementById('login-tab').classList.add('active'); document.getElementById('signup-tab').classList.remove('active');
+            } else {
+                document.getElementById('login-form').style.display = 'none'; document.getElementById('signup-form').style.display = 'block'; document.getElementById('login-tab').classList.remove('active'); document.getElementById('signup-tab').classList.add('active');
+            }
+        }
+        
+        function handleLogin() {
+            const t = translations[currentLanguage].errors;
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            document.getElementById('email-error').style.display = 'none';
+            document.getElementById('password-error').style.display = 'none';
+            
+            if (!email) { document.getElementById('email-error').textContent = t.emailRequired; document.getElementById('email-error').style.display = 'block'; return; }
+            if (!password) { document.getElementById('password-error').textContent = t.passwordRequired; document.getElementById('password-error').style.display = 'block'; return; }
+            
+            if (userDatabase[email] && userDatabase[email].password === password) {
+                localStorage.setItem('currentUser', email);
+                showNotification(true, t.loginSuccess);
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+            } else {
+                showNotification(false, t.incorrectCredentials);
+            }
+        }
+
+        function handleSignup() {
+            const t = translations[currentLanguage].errors;
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            const invite = document.getElementById('signup-invite').value.trim();
+            
+            document.querySelectorAll('#signup-form .error-message').forEach(el => el.style.display = 'none');
+            
+            let isValid = true;
+            if (!email) { document.getElementById('signup-email-error').textContent = t.emailRequired; document.getElementById('signup-email-error').style.display = 'block'; isValid = false; }
+            else if (!validateEmail(email)) { document.getElementById('signup-email-error').textContent = t.emailInvalid; document.getElementById('signup-email-error').style.display = 'block'; isValid = false; }
+            else if (userDatabase[email]) { document.getElementById('signup-email-error').textContent = t.emailExists; document.getElementById('signup-email-error').style.display = 'block'; isValid = false; }
+            if (!password) { document.getElementById('signup-password-error').textContent = t.passwordRequired; document.getElementById('signup-password-error').style.display = 'block'; isValid = false; }
+            else if (password.length < 6) { document.getElementById('signup-password-error').textContent = t.passwordShort; document.getElementById('signup-password-error').style.display = 'block'; isValid = false; }
+            if (!confirm) { document.getElementById('signup-confirm-error').textContent = t.confirmPasswordRequired; document.getElementById('signup-confirm-error').style.display = 'block'; isValid = false; }
+            else if (password !== confirm) { document.getElementById('signup-confirm-error').textContent = t.passwordsDontMatch; document.getElementById('signup-confirm-error').style.display = 'block'; isValid = false; }
+            if (!invite) { document.getElementById('signup-invite-error').textContent = t.invitationRequired; document.getElementById('signup-invite-error').style.display = 'block'; isValid = false; }
+            else if (invite.length < 6) { document.getElementById('signup-invite-error').textContent = t.invitationShort; document.getElementById('signup-invite-error').style.display = 'block'; isValid = false; }
+            
+            if (!isValid) return;
+            
+            userDatabase[email] = { email, password, invite };
+            localStorage.setItem('userDatabase', JSON.stringify(userDatabase));
+            localStorage.setItem('currentUser', email);
+            
+            showNotification(true, t.signupSuccess);
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('currentUser')) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            document.getElementById('telegram-icon').addEventListener('click', () => window.open('https://t.me/yourcompanychannel', '_blank'));
+            document.getElementById('language-selector').addEventListener('change', (e) => changeLanguage(e.target.value));
+            document.getElementById('notification-close').addEventListener('click', closeNotification);
+            
+            document.getElementById('login-tab').addEventListener('click', () => switchAuthForm('login'));
+            document.getElementById('signup-tab').addEventListener('click', () => switchAuthForm('signup'));
+            document.getElementById('login-switch-link').addEventListener('click', () => switchAuthForm('signup'));
+            document.getElementById('signup-switch-link').addEventListener('click', () => switchAuthForm('login'));
+            
+            document.getElementById('login-button').addEventListener('click', handleLogin);
+            document.getElementById('signup-button').addEventListener('click', handleSignup);
+            
+            document.getElementById('toggle-login-password').addEventListener('click', () => togglePasswordVisibility('password', 'toggle-login-password'));
+            document.getElementById('toggle-signup-password').addEventListener('click', () => togglePasswordVisibility('signup-password', 'toggle-signup-password'));
+            document.getElementById('toggle-confirm-password').addEventListener('click', () => togglePasswordVisibility('signup-confirm', 'toggle-confirm-password'));
+            
+            // FIX: Read saved language on page load
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+            
+            switchAuthForm('signup');
+        });
+    </script>
+</body>
+</html>

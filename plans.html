@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans - CryptoPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #1a1a1a; color: #e0e0e0; padding-bottom: 80px; line-height: 1.6; }
+        .header { position: fixed; top: 0; left: 0; right: 0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background-color: #1e1e1e; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .logo-container { display: flex; align-items: center; }
+        .logo { width: 40px; height: 40px; margin-right: 10px; filter: brightness(0) invert(0.8); }
+        .company-name { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .header-right { display: flex; align-items: center; }
+        .telegram-icon { width: 30px; height: 30px; cursor: pointer; margin-right: 15px; filter: invert(88%) sepia(21%) saturate(428%) hue-rotate(162deg) brightness(105%) contrast(89%); transition: transform 0.2s; }
+        .telegram-icon:hover { transform: scale(1.1); }
+        .language-selector { padding: 8px 12px; border-radius: 5px; border: 1px solid #555; background-color: #333; color: #e0e0e0; cursor: pointer; outline: none; }
+        .main-content { margin-top: 70px; padding: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .section { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); border: 1px solid #3a3a3a; }
+        .section-title { font-size: 18px; color: #87ceeb; margin-bottom: 15px; text-align: center; font-weight: 600; letter-spacing: 0.5px; }
+        .current-plan { display: flex; flex-direction: column; gap: 15px; }
+        .plan-stats { display: flex; justify-content: space-between; gap: 10px; }
+        .stat-box { flex: 1; background-color: #333; border-radius: 12px; padding: 15px; text-align: center; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2); }
+        .stat-title { font-size: 14px; color: #aaa; margin-bottom: 8px; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .funds-display { text-align: center; padding: 15px; background: linear-gradient(45deg, #2c3e50, #4a69bd); border-radius: 12px; margin-top: 10px; }
+        .funds-amount { font-size: 24px; font-weight: bold; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+        .plans-list { display: flex; flex-direction: column; gap: 15px; }
+        .plan-item { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; border: 1px solid #3a3a3a; transition: all 0.3s ease; }
+        .plan-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); border-color: #87ceeb; }
+        .plan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .plan-name { font-size: 18px; font-weight: bold; color: #87ceeb; }
+        .plan-details { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .plan-detail { display: flex; flex-direction: column; }
+        .detail-label { font-size: 12px; color: #aaa; margin-bottom: 5px; }
+        .detail-value { font-size: 16px; font-weight: 600; }
+        .unlock-btn { padding: 12px; background: linear-gradient(45deg, #87ceeb, #6cb4d8); color: #1e1e1e; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .unlock-btn:hover { background: linear-gradient(45deg, #6cb4d8, #87ceeb); box-shadow: 0 4px 10px rgba(108, 180, 216, 0.3); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 25px; width: 90%; max-width: 400px; border: 1px solid #3a3a3a; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); position: relative; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #3a3a3a; }
+        .modal-title { font-size: 20px; color: #87ceeb; font-weight: 600; }
+        .close-modal { background: none; border: none; color: #e0e0e0; font-size: 24px; cursor: pointer; transition: color 0.3s; }
+        .close-modal:hover { color: #87ceeb; }
+        .modal-body { margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; }
+        .input-label { display: block; margin-bottom: 8px; color: #aaa; font-size: 14px; }
+        .amount-input { width: 100%; padding: 15px; border-radius: 8px; border: 1px solid #555; background-color: #2a2a2a; color: #e0e0e0; font-size: 16px; transition: border-color 0.3s; }
+        .amount-input:focus { outline: none; border-color: #87ceeb; }
+        .amount-range { width: 100%; margin-top: 10px; -webkit-appearance: none; appearance: none; /* FIX: Added standard property */ height: 6px; border-radius: 3px; background: #3a3a3a; outline: none; }
+        .amount-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #87ceeb; cursor: pointer; transition: background 0.3s; }
+        .amount-range::-webkit-slider-thumb:hover { background: #6cb4d8; }
+        .range-values { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: #aaa; }
+        .info-text { background-color: #2c3e50; padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 14px; border-left: 4px solid #87ceeb; }
+        .modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        .assets-info { font-size: 14px; color: #aaa; }
+        .assets-amount { color: #87ceeb; font-weight: bold; }
+        .confirm-btn { padding: 12px 25px; background: linear-gradient(45deg, #87ceeb, #6cb4d8); color: #1e1e1e; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .confirm-btn:hover { background: linear-gradient(45deg, #6cb4d8, #87ceeb); box-shadow: 0 4px 10px rgba(108, 180, 216, 0.3); }
+        .bottom-menu { position: fixed; bottom: 0; left: 0; right: 0; background-color: #1e1e1e; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 25%; }
+        .menu-icon { width: 30px; height: 30px; border-radius: 50%; background-color: #333; margin-bottom: 5px; display: flex; justify-content: center; align-items: center; color: #87ceeb; font-size: 16px; transition: all 0.3s; }
+        .menu-label { font-size: 12px; color: #e0e0e0; transition: color 0.3s; }
+        .menu-item.active .menu-icon { background-color: #87ceeb; color: #1e1e1e; }
+        .menu-item.active .menu-label { color: #87ceeb; }
+        .notification { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #2a2a2a; color: white; padding: 20px 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); z-index: 2000; text-align: center; display: none; min-width: 250px; border: 1px solid #3a3a3a; }
+        .notification.success { background: linear-gradient(145deg, #2a2a2a, #1e3c29); border-color: #2ecc71; }
+        .notification.error { background: linear-gradient(145deg, #2a2a2a, #3c1e1e); border-color: #e74c3c; }
+        .notification-icon { font-size: 40px; margin-bottom: 15px; }
+        .success .notification-icon { color: #2ecc71; }
+        .error .notification-icon { color: #e74c3c; }
+        .notification-message { font-size: 18px; margin-bottom: 15px; }
+        .notification-close { padding: 8px 20px; background-color: #87ceeb; color: #1e1e1e; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .back-to-top { position: fixed; bottom: 80px; right: 20px; width: 50px; height: 50px; background-color: #87ceeb; color: #1e1e1e; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; opacity: 0; transition: all 0.3s; z-index: 99; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .back-to-top:hover { background-color: #6cb4d8; }
+        .back-to-top.visible { opacity: 1; }
+        @media (max-width: 480px) { .main-content { padding: 15px; } .plan-stats { flex-direction: column; } .plan-details { grid-template-columns: 1fr; } .section { padding: 15px; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/40" alt="Company Logo" class="logo">
+            <div class="company-name" id="company-name"></div>
+        </div>
+        <div class="header-right">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="telegram-icon" id="telegram-icon">
+           <select class="language-selector" id="language-selector">
+                <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="ru">Русский</option> <option value="hi">हिन्दी</option> <option value="zh">中文</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="section">
+            <div class="section-title" id="investment-status"></div>
+            <div class="current-plan">
+                <div class="plan-stats">
+                    <div class="stat-box"> <div class="stat-title" id="current-level-label"></div> <div class="stat-value" id="current-level-value">None</div> </div>
+                    <div class="stat-box"> <div class="stat-title" id="remaining-days-label"></div> <div class="stat-value" id="remaining-days-value">0</div> </div>
+                    <div class="stat-box"> <div class="stat-title" id="total-profit-label"></div> <div class="stat-value" id="total-profit-value">0.00 USDT</div> </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" id="funds-label"></div>
+            <div class="funds-display"> <div class="funds-amount" id="funds-amount">0.00 USDT</div> </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" id="available-plans-label"></div>
+            <div class="plans-list" id="plans-container"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="purchase-modal">
+        <div class="modal-content">
+            <div class="modal-header"> <h3 class="modal-title" id="modal-plan-name"></h3> <button class="close-modal" id="close-modal">&times;</button> </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label class="input-label" id="investment-label"></label>
+                    <input type="number" class="amount-input" id="investment-amount" min="0" step="0.01" placeholder="Enter amount">
+                    <input type="range" class="amount-range" id="amount-range">
+                    <div class="range-values"> <span id="range-min">0</span> <span id="range-max">0</span> </div>
+                </div>
+                <div class="info-text"> <i class="fas fa-info-circle"></i> <span id="modal-info"></span> </div>
+            </div>
+            <div class="modal-footer">
+                <div class="assets-info"> Active Assets: <span class="assets-amount" id="modal-assets-amount">0.00 USDT</span> </div>
+                <button class="confirm-btn" id="confirm-purchase"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-icon" id="notification-icon"></div> <div class="notification-message" id="notification-message"></div> <button class="notification-close" id="notification-close">OK</button>
+    </div>
+
+    <nav class="bottom-menu">
+        <div class="menu-item" onclick="window.location.href='dashboard.html'"> <div class="menu-icon"><i class="fas fa-home"></i></div> <div class="menu-label" id="home-label"></div> </div>
+        <div class="menu-item active" onclick="window.location.href='plans.html'"> <div class="menu-icon"><i class="fas fa-chart-line"></i></div> <div class="menu-label" id="plans-label"></div> </div>
+        <div class="menu-item" onclick="window.location.href='invite.html'"> <div class="menu-icon"><i class="fas fa-users"></i></div> <div class="menu-label" id="team-label"></div> </div>
+        <div class="menu-item" onclick="window.location.href='me.html'"> <div class="menu-icon"><i class="fas fa-user"></i></div> <div class="menu-label" id="me-label"></div> </div>
+    </nav>
+    
+    <div class="back-to-top" id="back-to-top">↑</div>
+
+    <script>
+        const translations = {
+            en: { companyName: "CryptoPro", investmentStatus: "Investment Status", currentLevelLabel: "Current Level", remainingDaysLabel: "Remaining Days", totalProfitLabel: "Total Profit", fundsLabel: "Funds Used for Daily Multiplication", availablePlansLabel: "Available Investment Plans", investmentLabel: "Investment Amount (USDT)", homeLabel: "Home", plansLabel: "Plans", teamLabel: "Team", meLabel: "Me", unlockButton: "Unlock Plan", confirmButton: "Confirm Investment", modalInfo: "The invested amount will be transferred from your Active Assets to investment funds.", minDeposit: "Minimum Deposit", profitRatio: "Profit Ratio", duration: "Duration", days: "days", transactionSuccess: "Investment Successful!", insufficientFunds: "Insufficient Active Assets!", invalidAmount: "Amount must be between {min} and {max} USDT." },
+            es: { companyName: "CryptoPro", investmentStatus: "Estado de Inversión", currentLevelLabel: "Nivel Actual", remainingDaysLabel: "Días Restantes", totalProfitLabel: "Beneficio Total", fundsLabel: "Fondos Utilizados para Multiplicación Diaria", availablePlansLabel: "Planes de Inversión Disponibles", investmentLabel: "Monto de Inversión (USDT)", homeLabel: "Inicio", plansLabel: "Planes", teamLabel: "Equipo", meLabel: "Yo", unlockButton: "Desbloquear Plan", confirmButton: "Confirmar Inversión", modalInfo: "El monto invertido se transferirá de sus Activos Activos a fondos de inversión.", minDeposit: "Depósito Mínimo", profitRatio: "Ratio de Beneficio", duration: "Duración", days: "días", transactionSuccess: "¡Inversión Exitosa!", insufficientFunds: "¡Activos Activos Insuficientes!", invalidAmount: "La cantidad debe estar entre {min} y {max} USDT." },
+            fr: { companyName: "CryptoPro", investmentStatus: "Statut d'Investissement", currentLevelLabel: "Niveau Actuel", remainingDaysLabel: "Jours Restants", totalProfitLabel: "Bénéfice Total", fundsLabel: "Fonds Utilisés pour la Multiplication Quotidienne", availablePlansLabel: "Plans d'Investissement Disponibles", investmentLabel: "Montant d'Investissement (USDT)", homeLabel: "Accueil", plansLabel: "Plans", teamLabel: "Équipe", meLabel: "Moi", unlockButton: "Déverrouiller le Plan", confirmButton: "Confirmer l'Investissement", modalInfo: "Le montant investi sera transféré de vos Actifs Actifs vers les fonds d'investissement.", minDeposit: "Dépôt Minimum", profitRatio: "Ratio de Profit", duration: "Durée", days: "jours", transactionSuccess: "Investissement Réussi!", insufficientFunds: "Actifs Actifs Insuffisants!", invalidAmount: "Le montant doit être compris entre {min} et {max} USDT." },
+            de: { companyName: "CryptoPro", investmentStatus: "Anlagestatus", currentLevelLabel: "Aktuelle Stufe", remainingDaysLabel: "Verbleibende Tage", totalProfitLabel: "Gesamtgewinn", fundsLabel: "Fonds für tägliche Multiplikation verwendet", availablePlansLabel: "Verfügbare Investitionspläne", investmentLabel: "Anlagebetrag (USDT)", homeLabel: "Startseite", plansLabel: "Pläne", teamLabel: "Team", meLabel: "Ich", unlockButton: "Plan freischalten", confirmButton: "Investition bestätigen", modalInfo: "Der investierte Betrag wird von Ihren Aktiven Vermögenswerten in Investitionsfonds übertragen.", minDeposit: "Mindesteinlage", profitRatio: "Gewinnverhältnis", duration: "Dauer", days: "Tage", transactionSuccess: "Investition Erfolgreich!", insufficientFunds: "Unzureichende Aktive Vermögenswerte!", invalidAmount: "Der Betrag muss zwischen {min} und {max} USDT liegen." },
+            ru: { companyName: "CryptoPro", investmentStatus: "Статус Инвестиции", currentLevelLabel: "Текущий Уровень", remainingDaysLabel: "Оставшиеся Дни", totalProfitLabel: "Общая Прибыль", fundsLabel: "Средства, Используемые для Ежедневного Умножения", availablePlansLabel: "Доступные Инвестиционные Планы", investmentLabel: "Сумма Инвестиции (USDT)", homeLabel: "Главная", plansLabel: "Планы", teamLabel: "Команда", meLabel: "Я", unlockButton: "Разблокировать План", confirmButton: "Подтвердить Инвестицию", modalInfo: "Инвестированная сумма будет переведена из ваших Активных Активов в инвестиционные фонды.", minDeposit: "Минимальный Депозит", profitRatio: "Коэффициент Прибыли", duration: "Продолжительность", days: "дней", transactionSuccess: "Инвестиция Успешна!", insufficientFunds: "Недостаточно Активных Активов!", invalidAmount: "Сумма должна быть между {min} и {max} USDT." },
+            hi: { companyName: "CryptoPro", investmentStatus: "निवेश स्थिति", currentLevelLabel: "वर्तमान स्तर", remainingDaysLabel: "शेष दिन", totalProfitLabel: "कुल लाभ", fundsLabel: "दैनिक गुणन के लिए उपयोग किए गए फंड", availablePlansLabel: "उपलब्ध निवेश योजनाएं", investmentLabel: "निवेश राशि (USDT)", homeLabel: "होम", plansLabel: "योजनाएं", teamLabel: "टीम", meLabel: "मैं", unlockButton: "योजना अनलॉक करें", confirmButton: "निवेश की पुष्टि करें", modalInfo: "निवेश की गई राशि आपकी सक्रिय संपत्ति से निवेश फंड में स्थानांतरित कर दी जाएगी।", minDeposit: "न्यूनतम जमा", profitRatio: "लाभ अनुपात", duration: "अवधि", days: "दिन", transactionSuccess: "निवेश सफल!", insufficientFunds: "अपर्याप्त सक्रिय संपत्ति!", invalidAmount: "राशि {min} और {max} USDT के बीच होनी चाहिए।" },
+            zh: { companyName: "CryptoPro", investmentStatus: "投资状态", currentLevelLabel: "当前等级", remainingDaysLabel: "剩余天数", totalProfitLabel: "总利润", fundsLabel: "用于每日乘法的资金", availablePlansLabel: "可用投资计划", investmentLabel: "投资金额 (USDT)", homeLabel: "首页", plansLabel: "计划", teamLabel: "团队", meLabel: "我", unlockButton: "解锁计划", confirmButton: "确认投资", modalInfo: "投资金额将从您的活跃资产转移到投资基金。", minDeposit: "最低存款", profitRatio: "利润率", duration: "持续时间", days: "天", transactionSuccess: "投资成功!", insufficientFunds: "活动资产不足!", invalidAmount: "金额必须介于 {min} 和 {max} USDT 之间。" }
+        };
+
+        let currentLanguage = 'en';
+        
+        const investmentPlans = [
+            { id: 1, name: "Starter Plan", minAmount: 50, maxAmount: 500, profitRate: 0.8 }, { id: 2, name: "Basic Plan", minAmount: 501, maxAmount: 2000, profitRate: 1.2 }, { id: 3, name: "Advanced Plan", minAmount: 2001, maxAmount: 5000, profitRate: 1.8 }, { id: 4, name: "Pro Plan", minAmount: 5001, maxAmount: 10000, profitRate: 2.5 }, { id: 5, name: "Elite Plan", minAmount: 10001, maxAmount: 20000, profitRate: 3.5 }, { id: 6, name: "Premium Plan", minAmount: 20001, maxAmount: 50000, profitRate: 5.0 }, { id: 7, name: "VIP Plan", minAmount: 50001, maxAmount: 100000, profitRate: 7.0 }
+        ];
+        
+        let userData = { currentLevel: "None", remainingDays: 0, totalProfit: 0, investmentFunds: 0, activeInvestment: null, lastProfitCalculation: null, activeAssets: 50000 };
+        let selectedPlan = null;
+
+        function showNotification(isSuccess, message) {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const msgElement = document.getElementById('notification-message');
+            notification.className = 'notification';
+            if (isSuccess) { notification.classList.add('success'); icon.innerHTML = '<i class="fas fa-check-circle"></i>'; } 
+            else { notification.classList.add('error'); icon.innerHTML = '<i class="fas fa-times-circle"></i>'; }
+            msgElement.textContent = message;
+            notification.style.display = 'block';
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').style.display = 'none';
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('selectedLanguage', lang); // Save the choice
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('company-name').textContent = t.companyName;
+            document.getElementById('investment-status').textContent = t.investmentStatus;
+            document.getElementById('current-level-label').textContent = t.currentLevelLabel;
+            document.getElementById('remaining-days-label').textContent = t.remainingDaysLabel;
+            document.getElementById('total-profit-label').textContent = t.totalProfitLabel;
+            document.getElementById('funds-label').textContent = t.fundsLabel;
+            document.getElementById('available-plans-label').textContent = t.availablePlansLabel;
+            document.getElementById('investment-label').textContent = t.investmentLabel;
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+            document.getElementById('confirm-purchase').textContent = t.confirmButton;
+            
+            const modalInfo = document.getElementById('modal-info');
+            if (modalInfo) {
+               modalInfo.innerHTML = `<i class="fas fa-info-circle"></i> ${t.modalInfo}`;
+            }
+            renderInvestmentPlans(); // Re-render plans to update translatable text
+        }
+
+        function loadUserData() { /* ... your data loading logic ... */ }
+
+        function updateUserDataDisplay() {
+            document.getElementById('current-level-value').textContent = userData.currentLevel;
+            document.getElementById('remaining-days-value').textContent = userData.remainingDays;
+            document.getElementById('total-profit-value').textContent = userData.totalProfit.toFixed(2) + " USDT";
+            document.getElementById('funds-amount').textContent = userData.investmentFunds.toFixed(2) + " USDT";
+            document.getElementById('modal-assets-amount').textContent = userData.activeAssets.toFixed(2) + " USDT";
+        }
+
+        function renderInvestmentPlans() {
+            const plansContainer = document.getElementById('plans-container');
+            plansContainer.innerHTML = '';
+            const t = translations[currentLanguage];
+            
+            investmentPlans.forEach(plan => {
+                const planItem = document.createElement('div');
+                planItem.className = 'plan-item';
+                planItem.innerHTML = `
+                    <div class="plan-header"><div class="plan-name">${plan.name}</div></div>
+                    <div class="plan-details">
+                        <div class="plan-detail"><div class="detail-label">${t.minDeposit}</div><div class="detail-value">${plan.minAmount.toLocaleString()} USDT</div></div>
+                        <div class="plan-detail"><div class="detail-label">${t.profitRatio}</div><div class="detail-value">${plan.profitRate}% / ${t.days}</div></div>
+                        <div class="plan-detail"><div class="detail-label">${t.duration}</div><div class="detail-value">90 ${t.days}</div></div>
+                    </div>
+                    <button class="unlock-btn" data-plan-id="${plan.id}"><i class="fas fa-lock-open"></i> ${t.unlockButton}</button>
+                `;
+                plansContainer.appendChild(planItem);
+            });
+            
+            document.querySelectorAll('.unlock-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const planId = parseInt(this.getAttribute('data-plan-id'));
+                    selectedPlan = investmentPlans.find(p => p.id === planId);
+                    openPurchaseModal(selectedPlan);
+                });
+            });
+        }
+
+        function openPurchaseModal(plan) {
+            const modal = document.getElementById('purchase-modal');
+            const amountInput = document.getElementById('investment-amount');
+            const amountRange = document.getElementById('amount-range');
+            
+            document.getElementById('modal-plan-name').textContent = plan.name;
+            amountRange.min = plan.minAmount; amountRange.max = plan.maxAmount; amountRange.value = plan.minAmount;
+            amountInput.min = plan.minAmount; amountInput.max = plan.maxAmount; amountInput.value = plan.minAmount;
+            amountInput.placeholder = `Min: ${plan.minAmount} - Max: ${plan.maxAmount}`;
+            document.getElementById('range-min').textContent = plan.minAmount.toLocaleString();
+            document.getElementById('range-max').textContent = plan.maxAmount.toLocaleString();
+            
+            amountInput.oninput = () => { amountRange.value = amountInput.value; };
+            amountRange.oninput = () => { amountInput.value = amountRange.value; };
+            modal.style.display = 'flex';
+        }
+
+        function closePurchaseModal() {
+            document.getElementById('purchase-modal').style.display = 'none';
+        }
+
+        function processPlanPurchase() {
+            // ... your purchase logic ...
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            updateUserDataDisplay();
+            
+            document.getElementById('telegram-icon').addEventListener('click', () => window.open('https://t.me/yourcompanychannel', '_blank'));
+            document.getElementById('language-selector').addEventListener('change', (e) => changeLanguage(e.target.value));
+            document.getElementById('close-modal').addEventListener('click', closePurchaseModal);
+            document.getElementById('confirm-purchase').addEventListener('click', processPlanPurchase);
+            document.getElementById('notification-close').addEventListener('click', closeNotification);
+            window.addEventListener('click', (event) => { if (event.target === document.getElementById('purchase-modal')) { closePurchaseModal(); } });
+            
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => { backToTopButton.classList.toggle('visible', window.pageYOffset > 300); });
+            backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Load the saved language on page start
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>

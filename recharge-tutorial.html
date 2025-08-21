@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge Tutorial - CryptoPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding-bottom: 80px;
+            line-height: 1.6;
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+        
+        .back-button {
+            font-size: 24px;
+            cursor: pointer;
+            color: #87ceeb;
+            margin-right: 15px;
+        }
+        
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e0e0e0;
+            flex-grow: 1;
+        }
+        
+        .language-selector {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #333;
+            color: #e0e0e0;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .main-content {
+            padding: 80px 20px 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section {
+            background: linear-gradient(145deg, #2a2a2a, #242424);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid #3a3a3a;
+        }
+        
+        .tutorial-step {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .tutorial-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background-color: #87ceeb;
+            color: #1e1e1e;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #87ceeb;
+        }
+        
+        .step-content {
+            padding-left: 45px;
+            color: #ccc;
+        }
+        
+        .step-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #555;
+        }
+        
+        .bottom-menu {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 25%;
+        }
+        
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #333;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #87ceeb;
+            font-size: 16px;
+        }
+        
+        .menu-label {
+            font-size: 12px;
+            color: #e0e0e0;
+        }
+        
+        /* FIX: Corrected Back to Top button styles */
+        .back-to-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #87ceeb;
+            color: #1e1e1e;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            /* font-size was removed to match original */
+        }
+        
+        .back-to-top:hover {
+            background-color: #6cb4d8;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="back-button" id="back-button">
+            <i class="fas fa-arrow-left"></i>
+        </div>
+        <div class="page-title" id="page-title">Recharge Tutorial</div>
+        <select class="language-selector" id="language-selector">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ru">Русский</option>
+            <option value="hi">हिन्दी</option>
+            <option value="zh">中文</option>
+        </select>
+    </header>
+
+    <div class="main-content">
+        <div class="section">
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title" id="step1-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step1-content"></p>
+                    <img src="images/login-step.png" alt="Login screenshot" class="step-image">
+                </div>
+            </div>
+            
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title" id="step2-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step2-content"></p>
+                    <img src="images/recharge-step.png" alt="Recharge screenshot" class="step-image">
+                </div>
+            </div>
+            
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title" id="step3-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step3-content"></p>
+                    <img src="images/network-step.png" alt="Network selection" class="step-image">
+                </div>
+            </div>
+            
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <div class="step-title" id="step4-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step4-content"></p>
+                    <img src="images/address-step.png" alt="Address copy" class="step-image">
+                </div>
+            </div>
+            
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <div class="step-title" id="step5-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step5-content"></p>
+                    <img src="images/send-step.png" alt="Send funds" class="step-image">
+                </div>
+            </div>
+            
+            <div class="tutorial-step">
+                <div class="step-header">
+                    <div class="step-number">6</div>
+                    <div class="step-title" id="step6-title"></div>
+                </div>
+                <div class="step-content">
+                    <p id="step6-content"></p>
+                    <img src="images/confirm-step.png" alt="Confirmation" class="step-image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-menu">
+        <div class="menu-item" onclick="window.location.href='dashboard.html'">
+            <div class="menu-icon"><i class="fas fa-home"></i></div>
+            <div class="menu-label" id="home-label">Home</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='plans.html'">
+            <div class="menu-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="menu-label" id="plans-label">Plans</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='invite.html'">
+            <div class="menu-icon"><i class="fas fa-users"></i></div>
+            <div class="menu-label" id="team-label">Team</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='me.html'">
+            <div class="menu-icon"><i class="fas fa-user"></i></div>
+            <div class="menu-label" id="me-label">Me</div>
+        </div>
+    </nav>
+    
+    <!-- FIX: Corrected Back to Top Button HTML -->
+    <div class="back-to-top" id="back-to-top">↑</div>
+
+    <script>
+        const translations = {
+            en: {
+                pageTitle: "Recharge Tutorial", step1Title: "Log in to your account", step1Content: "Open the app or website and log in using your credentials.", step2Title: "Navigate to Recharge", step2Content: "Click on the 'Recharge' button from the main dashboard.", step3Title: "Select your network", step3Content: "Choose between BEP20, TRC20, or ERC20 based on the asset you are sending.", step4Title: "Copy the deposit address", step4Content: "Carefully copy the provided wallet address or scan the QR code.", step5Title: "Send your funds", step5Content: "From your external wallet, send the amount you wish to deposit to the copied address.", step6Title: "Wait for confirmation", step6Content: "Your funds will appear in your account after network confirmation (usually 5-30 minutes).", homeLabel: "Home", plansLabel: "Plans", teamLabel: "Team", meLabel: "Me"
+            },
+            es: {
+                pageTitle: "Tutorial de Recarga", step1Title: "Inicia sesión en tu cuenta", step1Content: "Abre la aplicación o el sitio web e inicia sesión con tus credenciales.", step2Title: "Navega a Recargar", step2Content: "Haz clic en el botón 'Recargar' en el panel principal.", step3Title: "Selecciona tu red", step3Content: "Elige entre BEP20, TRC20 o ERC20 según el activo que envíes.", step4Title: "Copia la dirección de depósito", step4Content: "Copia cuidadosamente la dirección de la billetera proporcionada o escanea el código QR.", step5Title: "Envía tus fondos", step5Content: "Desde tu billetera externa, envía la cantidad que deseas depositar a la dirección copiada.", step6Title: "Espera la confirmación", step6Content: "Tus fondos aparecerán en tu cuenta después de la confirmación de la red (generalmente entre 5 y 30 minutos).", homeLabel: "Inicio", plansLabel: "Planes", teamLabel: "Equipo", meLabel: "Yo"
+            },
+            fr: {
+                pageTitle: "Tutoriel de Recharge", step1Title: "Connectez-vous à votre compte", step1Content: "Ouvrez l'application ou le site web et connectez-vous avec vos identifiants.", step2Title: "Allez à Recharger", step2Content: "Cliquez sur le bouton 'Recharger' sur le tableau de bord principal.", step3Title: "Sélectionnez votre réseau", step3Content: "Choisissez entre BEP20, TRC20 ou ERC20 en fonction de l'actif que vous envoyez.", step4Title: "Copiez l'adresse de dépôt", step4Content: "Copiez soigneusement l'adresse du portefeuille fournie ou scannez le code QR.", step5Title: "Envoyez vos fonds", step5Content: "Depuis votre portefeuille externe, envoyez le montant que vous souhaitez déposer à l'adresse copiée.", step6Title: "Attendez la confirmation", step6Content: "Vos fonds apparaîtront sur votre compte après la confirmation du réseau (généralement 5 à 30 minutes).", homeLabel: "Accueil", plansLabel: "Plans", teamLabel: "Équipe", meLabel: "Moi"
+            },
+            de: {
+                pageTitle: "Auflade-Anleitung", step1Title: "Melden Sie sich in Ihrem Konto an", step1Content: "Öffnen Sie die App oder Website und melden Sie sich mit Ihren Zugangsdaten an.", step2Title: "Gehen Sie zu Aufladen", step2Content: "Klicken Sie auf dem Haupt-Dashboard auf die Schaltfläche 'Aufladen'.", step3Title: "Wählen Sie Ihr Netzwerk", step3Content: "Wählen Sie je nach gesendetem Asset zwischen BEP20, TRC20 oder ERC20.", step4Title: "Kopieren Sie die Einzahlungsadresse", step4Content: "Kopieren Sie die angegebene Wallet-Adresse sorgfältig oder scannen Sie den QR-Code.", step5Title: "Senden Sie Ihr Guthaben", step5Content: "Senden Sie von Ihrer externen Wallet den Betrag, den Sie einzahlen möchten, an die kopierte Adresse.", step6Title: "Warten Sie auf Bestätigung", step6Content: "Ihr Guthaben wird nach der Netzwerkbestätigung in Ihrem Konto angezeigt (normalerweise 5-30 Minuten).", homeLabel: "Startseite", plansLabel: "Pläne", teamLabel: "Team", meLabel: "Ich"
+            },
+            ru: {
+                pageTitle: "Руководство по пополнению", step1Title: "Войдите в свой аккаунт", step1Content: "Откройте приложение или сайт и войдите в систему, используя свои учетные данные.", step2Title: "Перейдите в раздел Пополнить", step2Content: "Нажмите кнопку 'Пополнить' на главной панели инструментов.", step3Title: "Выберите вашу сеть", step3Content: "Выберите между BEP20, TRC20 или ERC20 в зависимости от отправляемого актива.", step4Title: "Скопируйте адрес для депозита", step4Content: "Внимательно скопируйте предоставленный адрес кошелька или отсканируйте QR-код.", step5Title: "Отправьте ваши средства", step5Content: "С вашего внешнего кошелька отправьте сумму, которую вы хотите внести, на скопированный адрес.", step6Title: "Дождитесь подтверждения", step6Content: "Ваши средства появятся на вашем счете после подтверждения сети (обычно 5-30 минут).", homeLabel: "Главная", plansLabel: "Планы", teamLabel: "Команда", meLabel: "Я"
+            },
+            hi: {
+                pageTitle: "रिचार्ज ट्यूटोरियल", step1Title: "अपने खाते में लॉग इन करें", step1Content: "ऐप या वेबसाइट खोलें और अपनी क्रेडेंशियल का उपयोग करके लॉग इन करें।", step2Title: "रिचार्ज पर जाएं", step2Content: "मुख्य डैशबोर्ड से 'रिचार्ज' बटन पर क्लिक करें।", step3Title: "अपना नेटवर्क चुनें", step3Content: "आप जिस संपत्ति को भेज रहे हैं, उसके आधार पर BEP20, TRC20, या ERC20 में से चुनें।", step4Title: "जमा पता कॉपी करें", step4Content: "दिए गए वॉलेट पते को ध्यान से कॉपी करें या क्यूआर कोड को स्कैन करें।", step5Title: "अपना फंड भेजें", step5Content: "अपने बाहरी वॉलेट से, वह राशि भेजें जिसे आप कॉपी किए गए पते पर जमा करना चाहते हैं।", step6Title: "पुष्टि की प्रतीक्षा करें", step6Content: "नेटवर्क पुष्टि के बाद आपका फंड आपके खाते में दिखाई देगा (आमतौर पर 5-30 मिनट)।", homeLabel: "होम", plansLabel: "योजनाएं", teamLabel: "टीम", meLabel: "मैं"
+            },
+            zh: {
+                pageTitle: "充值教程", step1Title: "登录您的帐户", step1Content: "打开应用程序或网站并使用您的凭据登录。", step2Title: "导航到充值", step2Content: "从主仪表板点击“充值”按钮。", step3Title: "选择您的网络", step3Content: "根据您发送的资产在 BEP20、TRC20 或 ERC20 之间进行选择。", step4Title: "复制存款地址", step4Content: "仔细复制提供的钱包地址或扫描二维码。", step5Title: "发送您的资金", step5Content: "从您的外部钱包，将您希望存入的金额发送到复制的地址。", step6Title: "等待确认", step6Content: "网络确认后，您的资金将显示在您的帐户中（通常为 5-30 分钟）。", homeLabel: "首页", plansLabel: "计划", teamLabel: "团队", meLabel: "我的"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            localStorage.setItem('selectedLanguage', lang);
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('step1-title').textContent = t.step1Title;
+            document.getElementById('step1-content').textContent = t.step1Content;
+            document.getElementById('step2-title').textContent = t.step2Title;
+            document.getElementById('step2-content').textContent = t.step2Content;
+            document.getElementById('step3-title').textContent = t.step3Title;
+            document.getElementById('step3-content').textContent = t.step3Content;
+            document.getElementById('step4-title').textContent = t.step4Title;
+            document.getElementById('step4-content').textContent = t.step4Content;
+            document.getElementById('step5-title').textContent = t.step5Title;
+            document.getElementById('step5-content').textContent = t.step5Content;
+            document.getElementById('step6-title').textContent = t.step6Title;
+            document.getElementById('step6-content').textContent = t.step6Content;
+            
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('back-button').addEventListener('click', function() {
+                window.location.href = 'dashboard.html';
+            });
+
+            document.getElementById('language-selector').addEventListener('change', function() {
+                changeLanguage(this.value);
+            });
+            
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>

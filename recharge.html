@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge - CryptoPro</title>
+    <!-- FIX: Added link to Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            /* Standardized body styles */
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding-bottom: 80px;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles (Consistent with theme) */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+        
+        .back-button {
+            font-size: 24px;
+            cursor: pointer;
+            color: #87ceeb;
+            width: 40px; /* Align with logo space */
+        }
+        
+        .page-title-container {
+            /* FIX: Centered the title container */
+            flex-grow: 1;
+            text-align: center;
+            padding-right: 40px; /* Balance the back button space */
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e0e0e0;
+        }
+        
+        /* FIX: Renamed to .main-content and applied standard styles */
+        .main-content {
+            margin-top: 70px;
+            padding: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* FIX: Added standard .section and .section-title styles */
+        .section {
+            background: linear-gradient(145deg, #2a2a2a, #242424);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid #3a3a3a;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #87ceeb;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .network-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* FIX: Restyled network-option to match info-box/plan-item */
+        .network-option {
+            padding: 20px;
+            background: linear-gradient(145deg, #2a2a2a, #242424);
+            border-radius: 12px;
+            border: 1px solid #3a3a3a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .network-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: #87ceeb;
+        }
+        
+        .arrow-icon {
+            font-size: 20px;
+            color: #87ceeb;
+        }
+        
+        /* Bottom Menu (Standardized) */
+        .bottom-menu {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 25%;
+        }
+        
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #333;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #87ceeb;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .menu-label {
+            font-size: 12px;
+            color: #e0e0e0;
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="back-button" id="back-button">
+            <!-- FIX: Used Font Awesome icon -->
+            <i class="fas fa-arrow-left"></i>
+        </div>
+        <div class="page-title-container">
+            <div class="page-title" id="page-title">Recharge</div>
+        </div>
+    </header>
+
+    <!-- Content Section -->
+    <div class="main-content">
+        <!-- FIX: Wrapped content in a .section div -->
+        <div class="section">
+            <div class="section-title" id="network-subtitle">Select Network</div>
+            <div class="network-options">
+                <div class="network-option" id="bep20-option">
+                    <span class="network-name">BEP20</span>
+                    <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+                </div>
+                <div class="network-option" id="trc20-option">
+                    <span class="network-name">TRC20</span>
+                    <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+                </div>
+                <div class="network-option" id="eth-option">
+                    <span class="network-name">ERC20</span>
+                    <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Menu -->
+    <nav class="bottom-menu">
+        <div class="menu-item" onclick="window.location.href='dashboard.html'">
+            <!-- FIX: Replaced icons with Font Awesome -->
+            <div class="menu-icon"><i class="fas fa-home"></i></div>
+            <div class="menu-label" id="home-label">Home</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='plans.html'">
+            <div class="menu-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="menu-label" id="plans-label">Plans</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='invite.html'">
+            <div class="menu-icon"><i class="fas fa-users"></i></div>
+            <div class="menu-label" id="team-label">Team</div>
+        </div>
+        <div class="menu-item" onclick="window.location.href='me.html'">
+            <div class="menu-icon"><i class="fas fa-user"></i></div>
+            <div class="menu-label" id="me-label">Me</div>
+        </div>
+    </nav>
+
+    <script>
+        // Multi-language support
+        const translations = {
+            en: {
+                pageTitle: "Recharge",
+                networkSubtitle: "Select Network",
+                homeLabel: "Home",
+                plansLabel: "Plans",
+                teamLabel: "Team",
+                meLabel: "Me"
+            },
+            es: {
+                pageTitle: "Recargar",
+                networkSubtitle: "Seleccionar Red",
+                homeLabel: "Inicio",
+                plansLabel: "Planes",
+                teamLabel: "Equipo",
+                meLabel: "Yo"
+            },
+            fr: {
+                pageTitle: "Recharger",
+                networkSubtitle: "Sélectionner le Réseau",
+                homeLabel: "Accueil",
+                plansLabel: "Plans",
+                teamLabel: "Équipe",
+                meLabel: "Moi"
+            },
+            de: {
+                pageTitle: "Aufladen",
+                networkSubtitle: "Netzwerk auswählen",
+                homeLabel: "Startseite",
+                plansLabel: "Pläne",
+                teamLabel: "Team",
+                meLabel: "Ich"
+            },
+            ru: {
+                pageTitle: "Пополнить",
+                networkSubtitle: "Выбрать сеть",
+                homeLabel: "Главная",
+                plansLabel: "Планы",
+                teamLabel: "Команда",
+                meLabel: "Я"
+            },
+            hi: {
+                pageTitle: "रिचार्ज",
+                networkSubtitle: "नेटवर्क चुनें",
+                homeLabel: "होम",
+                plansLabel: "योजनाएं",
+                teamLabel: "टीम",
+                meLabel: "मैं"
+            },
+            zh: {
+                pageTitle: "充值",
+                networkSubtitle: "选择网络",
+                homeLabel: "首页",
+                plansLabel: "计划",
+                teamLabel: "团队",
+                meLabel: "我的"
+            }
+        };
+
+        // Change language function
+        function changeLanguage(lang) {
+            const t = translations[lang] || translations['en'];
+            
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('network-subtitle').textContent = t.networkSubtitle;
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+            
+            document.documentElement.lang = lang;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Back button functionality
+            document.getElementById('back-button').addEventListener('click', function() {
+                // Assuming the user came from the dashboard
+                window.location.href = 'dashboard.html';
+            });
+
+            // Network option click handlers
+            document.getElementById('bep20-option').addEventListener('click', function() {
+                window.location.href = 'bep20.html';
+            });
+
+            document.getElementById('trc20-option').addEventListener('click', function() {
+                window.location.href = 'trc20.html';
+            });
+
+            document.getElementById('eth-option').addEventListener('click', function() {
+                window.location.href = 'eth.html';
+            });
+
+            // Simulate language selection from a previous page
+            const savedLanguage = 'en'; // Defaulting to 'en' for example
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>

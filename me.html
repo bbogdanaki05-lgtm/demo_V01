@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - CryptoPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background-color: #1a1a1a; color: #e0e0e0; padding-bottom: 80px; line-height: 1.6; }
+        .header { position: fixed; top: 0; left: 0; right: 0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background-color: #1e1e1e; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .logo-container { display: flex; align-items: center; }
+        .logo { width: 40px; height: 40px; margin-right: 10px; filter: brightness(0) invert(0.8); }
+        .company-name { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .header-right { display: flex; align-items: center; }
+        .telegram-icon { width: 30px; height: 30px; cursor: pointer; margin-right: 15px; filter: invert(88%) sepia(21%) saturate(428%) hue-rotate(162deg) brightness(105%) contrast(89%); transition: transform 0.2s; }
+        .telegram-icon:hover { transform: scale(1.1); }
+        .language-selector { padding: 8px 12px; border-radius: 5px; border: 1px solid #555; background-color: #333; color: #e0e0e0; cursor: pointer; outline: none; }
+        .main-content { margin-top: 70px; padding: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .section { background: linear-gradient(145deg, #2a2a2a, #242424); border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); border: 1px solid #3a3a3a; }
+        .stats-section { display: flex; justify-content: space-around; }
+        .stats-box { text-align: center; }
+        .stats-title { font-size: 14px; color: #aaa; margin-bottom: 8px; }
+        .stats-amount { font-size: 20px; font-weight: bold; color: #87ceeb; }
+        .account-row { padding: 15px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #3a3a3a; }
+        .account-row:last-child { border-bottom: none; }
+        .account-label { font-size: 16px; color: #e0e0e0; }
+        .account-value { font-size: 16px; color: #87ceeb; font-weight: bold; word-break: break-all; text-align: right; }
+        .plan-link { color: #87ceeb; text-decoration: none; cursor: pointer; transition: color 0.3s; }
+        .plan-link:hover { color: #6cb4d8; text-decoration: underline; }
+        .quick-actions { display: flex; justify-content: space-around; text-align: center; }
+        .action-item { cursor: pointer; }
+        .action-icon { width: 50px; height: 50px; background-color: #333; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin: 0 auto 10px; color: #87ceeb; font-size: 22px; transition: all 0.3s; }
+        .action-item:hover .action-icon { background-color: #444; transform: translateY(-3px); }
+        .action-label { font-size: 14px; color: #e0e0e0; }
+        .logout-button { width: 100%; padding: 12px; background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .logout-button:hover { background: linear-gradient(45deg, #c0392b, #e74c3c); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
+        .bottom-menu { position: fixed; bottom: 0; left: 0; right: 0; background-color: #1e1e1e; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3); z-index: 100; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 25%; }
+        .menu-icon { width: 30px; height: 30px; border-radius: 50%; background-color: #333; margin-bottom: 5px; display: flex; justify-content: center; align-items: center; color: #87ceeb; font-size: 16px; }
+        .menu-label { font-size: 12px; color: #e0e0e0; }
+        .menu-item.active .menu-icon { background-color: #87ceeb; color: #1e1e1e; }
+        .menu-item.active .menu-label { color: #87ceeb; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/40" alt="Company Logo" class="logo">
+            <div class="company-name" id="company-name"></div>
+        </div>
+        <div class="header-right">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="telegram-icon" id="telegram-icon">
+            <select class="language-selector" id="language-selector">
+                <option value="en">English</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="de">Deutsch</option> <option value="ru">Русский</option> <option value="hi">हिन्दी</option> <option value="zh">中文</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="section stats-section">
+            <div class="stats-box"> <div class="stats-title" id="total-assets-label"></div> <div class="stats-amount" id="total-assets">0.00 USDT</div> </div>
+            <div class="stats-box"> <div class="stats-title" id="total-revenue-label"></div> <div class="stats-amount" id="total-revenue">0.00 USDT</div> </div>
+        </div>
+
+        <div class="section">
+            <div class="account-row"> <div class="account-label" id="account-email-label"></div> <div class="account-value" id="account-email"></div> </div>
+            <div class="account-row"> <div class="account-label" id="current-plan-label"></div> <div class="account-value"> <a class="plan-link" id="current-plan" href="plans.html"></a> </div> </div>
+        </div>
+
+        <div class="section quick-actions">
+            <div class="action-item" onclick="window.location.href='recharge.html'"> <div class="action-icon"><i class="fas fa-arrow-down"></i></div> <div class="action-label" id="recharge-label"></div> </div>
+            <div class="action-item" onclick="window.location.href='withdraw.html'"> <div class="action-icon"><i class="fas fa-arrow-up"></i></div> <div class="action-label" id="withdraw-label"></div> </div>
+            <div class="action-item" onclick="window.location.href='records.html'"> <div class="action-icon"><i class="fas fa-history"></i></div> <div class="action-label" id="records-label"></div> </div>
+            <div class="action-item" onclick="window.location.href='transfer.html'"> <div class="action-icon"><i class="fas fa-exchange-alt"></i></div> <div class="action-label" id="transfer-label"></div> </div>
+        </div>
+
+        <div class="section">
+            <button class="logout-button" id="logout-button"></button>
+        </div>
+    </div>
+
+    <nav class="bottom-menu">
+        <div class="menu-item" onclick="window.location.href='dashboard.html'"> <div class="menu-icon"><i class="fas fa-home"></i></div> <div class="menu-label" id="home-label"></div> </div>
+        <div class="menu-item" onclick="window.location.href='plans.html'"> <div class="menu-icon"><i class="fas fa-chart-line"></i></div> <div class="menu-label" id="plans-label"></div> </div>
+        <div class="menu-item" onclick="window.location.href='invite.html'"> <div class="menu-icon"><i class="fas fa-users"></i></div> <div class="menu-label" id="team-label"></div> </div>
+        <div class="menu-item active" onclick="window.location.href='me.html'"> <div class="menu-icon"><i class="fas fa-user"></i></div> <div class="menu-label" id="me-label"></div> </div>
+    </nav>
+
+    <script>
+        const translations = {
+            en: { companyName: "CryptoPro", totalAssetsLabel: "Total Assets", totalRevenueLabel: "Total Revenue", accountEmailLabel: "Account Email", currentPlanLabel: "Current Plan", rechargeLabel: "Recharge", withdrawLabel: "Withdraw", recordsLabel: "Records", transferLabel: "Transfer", signOutLabel: "Sign Out", homeLabel: "Home", plansLabel: "Plans", teamLabel: "Team", meLabel: "Me", noPlanText: "No plan" },
+            es: { companyName: "CryptoPro", totalAssetsLabel: "Activos Totales", totalRevenueLabel: "Ingresos Totales", accountEmailLabel: "Correo Electrónico", currentPlanLabel: "Plan Actual", rechargeLabel: "Recargar", withdrawLabel: "Retirar", recordsLabel: "Registros", transferLabel: "Transferir", signOutLabel: "Cerrar Sesión", homeLabel: "Inicio", plansLabel: "Planes", teamLabel: "Equipo", meLabel: "Yo", noPlanText: "Sin plan" },
+            fr: { companyName: "CryptoPro", totalAssetsLabel: "Actifs Totaux", totalRevenueLabel: "Revenu Total", accountEmailLabel: "Email du Compte", currentPlanLabel: "Plan Actuel", rechargeLabel: "Recharger", withdrawLabel: "Retirer", recordsLabel: "Enregistrements", transferLabel: "Transférer", signOutLabel: "Déconnexion", homeLabel: "Accueil", plansLabel: "Plans", teamLabel: "Équipe", meLabel: "Moi", noPlanText: "Pas de plan" },
+            de: { companyName: "CryptoPro", totalAssetsLabel: "Gesamtvermögen", totalRevenueLabel: "Gesamteinnahmen", accountEmailLabel: "Konto-E-Mail", currentPlanLabel: "Aktueller Plan", rechargeLabel: "Aufladen", withdrawLabel: "Abheben", recordsLabel: "Aufzeichnungen", transferLabel: "Übertragen", signOutLabel: "Abmelden", homeLabel: "Startseite", plansLabel: "Pläne", teamLabel: "Team", meLabel: "Ich", noPlanText: "Kein Plan" },
+            ru: { companyName: "CryptoPro", totalAssetsLabel: "Все активы", totalRevenueLabel: "Общий доход", accountEmailLabel: "Электронная почта", currentPlanLabel: "Текущий план", rechargeLabel: "Пополнить", withdrawLabel: "Вывести", recordsLabel: "Записи", transferLabel: "Перевести", signOutLabel: "Выйти", homeLabel: "Главная", plansLabel: "Планы", teamLabel: "Команда", meLabel: "Я", noPlanText: "Нет плана" },
+            hi: { companyName: "CryptoPro", totalAssetsLabel: "कुल संपत्ति", totalRevenueLabel: "कुल आय", accountEmailLabel: "खाता ईमेल", currentPlanLabel: "वर्तमान योजना", rechargeLabel: "रिचार्ज", withdrawLabel: "निकालना", recordsLabel: "रिकॉर्ड", transferLabel: "स्थानांतरण", signOutLabel: "साइन आउट", homeLabel: "होम", plansLabel: "योजनाएं", teamLabel: "टीम", meLabel: "मैं", noPlanText: "कोई योजना नहीं" },
+            zh: { companyName: "CryptoPro", totalAssetsLabel: "总资产", totalRevenueLabel: "总收入", accountEmailLabel: "帐户电子邮件", currentPlanLabel: "当前计划", rechargeLabel: "充值", withdrawLabel: "提现", recordsLabel: "记录", transferLabel: "转移", signOutLabel: "登出", homeLabel: "首页", plansLabel: "计划", teamLabel: "团队", meLabel: "我的", noPlanText: "无计划" }
+        };
+
+        let currentLanguage = 'en';
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('selectedLanguage', lang);
+            const t = translations[lang] || translations['en'];
+            
+            document.documentElement.lang = lang;
+            document.getElementById('language-selector').value = lang;
+
+            document.getElementById('company-name').textContent = t.companyName;
+            document.getElementById('total-assets-label').textContent = t.totalAssetsLabel;
+            document.getElementById('total-revenue-label').textContent = t.totalRevenueLabel;
+            document.getElementById('account-email-label').textContent = t.accountEmailLabel;
+            document.getElementById('current-plan-label').textContent = t.currentPlanLabel;
+            document.getElementById('recharge-label').textContent = t.rechargeLabel;
+            document.getElementById('withdraw-label').textContent = t.withdrawLabel;
+            document.getElementById('records-label').textContent = t.recordsLabel;
+            document.getElementById('transfer-label').textContent = t.transferLabel;
+            document.getElementById('logout-button').textContent = t.signOutLabel;
+            document.getElementById('home-label').textContent = t.homeLabel;
+            document.getElementById('plans-label').textContent = t.plansLabel;
+            document.getElementById('team-label').textContent = t.teamLabel;
+            document.getElementById('me-label').textContent = t.meLabel;
+            
+            const currentPlanEl = document.getElementById('current-plan');
+            if (!currentPlanEl.dataset.planName) {
+                currentPlanEl.textContent = t.noPlanText;
+            }
+        }
+
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('userDatabase'));
+            const currentUserEmail = localStorage.getItem('currentUser');
+            
+            if (!currentUserEmail || !userData || !userData[currentUserEmail]) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const user = userData[currentUserEmail];
+            document.getElementById('account-email').textContent = currentUserEmail;
+            
+            const currentPlanEl = document.getElementById('current-plan');
+            if (user.plan) {
+                currentPlanEl.textContent = user.plan;
+                currentPlanEl.dataset.planName = user.plan;
+            } else {
+                currentPlanEl.textContent = translations[currentLanguage].noPlanText;
+                delete currentPlanEl.dataset.planName;
+            }
+            
+            const assets = user.assets || 0;
+            const revenue = user.revenue || 0;
+            document.getElementById('total-assets').textContent = `${assets.toFixed(2)} USDT`;
+            document.getElementById('total-revenue').textContent = `${revenue.toFixed(2)} USDT`;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            
+            document.getElementById('telegram-icon').addEventListener('click', () => window.open('https://t.me/yourcompanychannel', '_blank'));
+            document.getElementById('language-selector').addEventListener('change', (e) => changeLanguage(e.target.value));
+            document.getElementById('logout-button').addEventListener('click', logout);
+            
+            const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>
